@@ -670,7 +670,7 @@
   });
 
   // ---------- textos ----------
-  var CHAVES = { aviso_topo: "t-aviso", hero_titulo: "t-titulo", hero_subtitulo: "t-sub", whatsapp: "t-wa", cidades: "t-cidades" };
+  var CHAVES = { aviso_topo: "t-aviso", hero_titulo: "t-titulo", hero_subtitulo: "t-sub", whatsapp: "t-wa", cidades: "t-cidades", email_gmail: "t-gmail", email_hotmail: "t-hotmail" };
 
   function cidades() { return $("t-cidades").value.split(",").map(function (c) { return c.trim(); }).filter(Boolean); }
   function pintarCidades() {
@@ -720,14 +720,24 @@
     var wa = $("t-wa").value.replace(/\D/g, "");
     if (wa && (wa.length < 12 || wa.length > 13)) return msg(m, "err", "WhatsApp: use 55 + DDD + número (ex.: 5564999999999).");
     $("t-wa").value = wa;
+    var errado = [["t-gmail", "Gmail"], ["t-hotmail", "Hotmail"]].filter(function (x) {
+      var v = $(x[0]).value.trim(); return v && !C.emailValido(v);
+    })[0];
+    if (errado) return msg(m, "err", "E-mail " + errado[1] + " escrito errado. Confira (ex.: nome@dominio.com). Nada foi salvo.");
     var linhas = Object.keys(CHAVES).map(function (k) {
       return { chave: k, valor: $(CHAVES[k]).value.trim(), atualizado_em: new Date().toISOString() };
     });
     await ocupado(this, async function () {
       try {
+        // Os e-mails vão num segundo pedido: se o banco recusar, os outros textos continuam salvando.
+        var ehEmail = function (l) { return l.chave.indexOf("email_") === 0; };
+        var emails = linhas.filter(ehEmail);
+        linhas = linhas.filter(function (l) { return !ehEmail(l); });
         var r = await sb.from("site_settings").upsert(linhas, { onConflict: "chave" }).select("chave");
         if (r.error) return msg(m, "err", erroTxt(r.error, "Não foi possível salvar os textos."));
         if (!r.data || r.data.length < linhas.length) return msg(m, "err", "Os textos não foram salvos (sem permissão). Saia e entre de novo.");
+        var re = await sb.from("site_settings").upsert(emails, { onConflict: "chave" }).select("chave");
+        if (re.error || !re.data || re.data.length < emails.length) return msg(m, "err", "Os outros textos foram salvos, mas os e-mails NÃO. " + (re.error ? erroTxt(re.error, "O banco recusou os campos de e-mail.") : "Saia e entre de novo."));
         msg(m, "ok", "Textos salvos. O site já mostra a mudança.");
       } catch (e) { msg(m, "err", erroTxt(e, "Não foi possível salvar os textos.")); }
     });

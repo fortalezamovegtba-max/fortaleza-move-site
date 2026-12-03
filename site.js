@@ -29,8 +29,21 @@
     return String(t || "").split(/\n+/).filter(Boolean).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
   }
 
+  // E-mails de contato: sem endereço válido, o botão e o link do rodapé ficam escondidos.
+  function aplicarEmails() {
+    var algum = false;
+    document.querySelectorAll("[data-email]").forEach(function (a) {
+      var e = C.emailValido(cfg["email_" + a.getAttribute("data-email")]);
+      if (e) { algum = true; a.href = "mailto:" + e; a.title = e; } else a.removeAttribute("href");
+      if (a.hasAttribute("data-email-texto")) a.textContent = e;
+      a.hidden = !e;
+    });
+    document.querySelectorAll("[data-emails]").forEach(function (el) { el.hidden = !algum; });
+  }
+
   function aplicarTextos() {
     aplicarApps();
+    aplicarEmails();
     var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
     set("hero-titulo", cfg.hero_titulo);
     set("hero-sub", cfg.hero_subtitulo);
