@@ -26,12 +26,20 @@ window.MOV_CONFIG = {
     url = String(url || "");
     return url.indexOf(base) === 0 && /^[A-Za-z0-9._-]+\.(jpg|png|webp)$/.test(url.slice(base.length)) ? url : "";
   },
+  // E-mail de contato: só um endereço simples (nada de "?assunto=", espaços ou dois endereços). Inválido devolve "".
+  emailValido: function (texto) {
+    var e = String(texto || "").trim();
+    if (e.length > 120 || e.indexOf("..") >= 0) return "";
+    return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(e) ? e : "";
+  },
   // Textos padrão: usados enquanto o painel não tiver salvo nada.
   DEFAULTS: {
     hero_titulo: "Corridas e encomendas, do jeito da nossa cidade",
     hero_subtitulo: "Transporte de passageiros por aplicativo, mototáxi e entrega de encomendas por moto ou carro. Rápido, seguro e feito para quem mora aqui.",
     whatsapp: "5564996472794",
     aviso_topo: "",
+    email_gmail: "",
+    email_hotmail: "",
     cidades: "",
     apps_titulo: "Baixe os aplicativos",
     apps_texto: "Baixe somente pelos botões oficiais desta página, direto da Google Play.",
