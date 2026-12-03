@@ -257,3 +257,8 @@ a.soon{text-decoration:none}
 .app-foto img{width:100%;height:100%;object-fit:contain;display:block}
 .app-card.tem-foto .ic{display:none}
 .app-breve{display:inline-block;margin-top:18px;font-size:.85rem;color:var(--muted);border:1px dashed #9aa6c8;padding:6px 16px;border-radius:999px}
+
+/* e-mails de contato */
+.btns-email{justify-content:center;margin-top:14px}
+[data-emails][hidden],[data-email][hidden]{display:none !important}
+footer.rodape [data-email]{overflow-wrap:anywhere}
