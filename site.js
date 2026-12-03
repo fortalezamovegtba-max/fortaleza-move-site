@@ -47,6 +47,7 @@
     var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
     set("hero-titulo", cfg.hero_titulo);
     set("hero-sub", cfg.hero_subtitulo);
+    set("cta-texto", cfg.cta_texto);
     document.querySelectorAll("[data-wa]").forEach(function (a) {
       a.href = wa(a.getAttribute("data-wa"));
       a.target = "_blank"; a.rel = "noopener";
