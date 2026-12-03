@@ -670,7 +670,7 @@
   });
 
   // ---------- textos ----------
-  var CHAVES = { aviso_topo: "t-aviso", hero_titulo: "t-titulo", hero_subtitulo: "t-sub", whatsapp: "t-wa", cidades: "t-cidades", email_gmail: "t-gmail", email_hotmail: "t-hotmail" };
+  var CHAVES = { aviso_topo: "t-aviso", hero_titulo: "t-titulo", hero_subtitulo: "t-sub", whatsapp: "t-wa", cidades: "t-cidades", email_gmail: "t-gmail", email_hotmail: "t-hotmail", cta_texto: "t-cta" };
 
   function cidades() { return $("t-cidades").value.split(",").map(function (c) { return c.trim(); }).filter(Boolean); }
   function pintarCidades() {
