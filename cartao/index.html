@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartão digital | Fortaleza Move</title>
+<meta name="description" content="Fortaleza Move: corridas e encomendas, do jeito da nossa cidade. Fale pelo WhatsApp, seja motorista parceiro, e-mail, Instagram e Facebook.">
+<meta name="theme-color" content="#020b24">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Fortaleza Move | Cartão digital">
+<meta property="og:description" content="Corridas e encomendas, do jeito da nossa cidade. Toque e fale com a gente.">
+<meta property="og:url" content="https://move.fortalezadigitalsecurity.com.br/cartao/">
+<meta property="og:image" content="https://move.fortalezadigitalsecurity.com.br/icon-512.png">
+<link rel="canonical" href="https://move.fortalezadigitalsecurity.com.br/cartao/">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="inter-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(inter-Regular.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(inter-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(inter-Bold.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(inter-ExtraBold.woff2) format("woff2")}
+html,body{margin:0;padding:0;background:#020b24}
+body{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;-webkit-tap-highlight-color:transparent}
+#cena{position:relative;overflow:hidden;width:1080px;height:1920px}
+.app:focus-visible .sq{outline:6px solid #fff;outline-offset:6px;border-radius:34%}
+*{box-sizing:border-box;margin:0;padding:0}
+#palco::before{content:"";position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,rgba(2,11,36,0),#020b24);pointer-events:none}
+#palco{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Inter",system-ui,sans-serif;color:#fff;transform-origin:0 0;
+ background:radial-gradient(800px 640px at 50% 9%,rgba(8,207,231,.30),transparent 62%),radial-gradient(900px 800px at 100% 72%,rgba(0,89,209,.38),transparent 60%),radial-gradient(700px 600px at 0% 40%,rgba(242,169,17,.10),transparent 60%),linear-gradient(165deg,#0a2f8f 0%,#061a4a 45%,#020b24 100%);}
+.favos{position:absolute;left:0;top:0;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 58%);mask-image:linear-gradient(180deg,#000 0%,transparent 58%)}
+.selo{position:absolute;left:0;right:0;top:64px;display:flex;justify-content:center}
+.selo img{height:400px;width:367px;display:block;filter:drop-shadow(0 0 46px rgba(8,207,231,.50)) drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.nome{position:absolute;left:0;right:0;top:486px;text-align:center}
+.nome b{display:block;font-size:104px;line-height:1;font-weight:800;letter-spacing:.02em}
+.nome i{display:block;font-style:normal;font-size:104px;line-height:1;font-weight:800;letter-spacing:.34em;padding-left:.34em;margin-top:8px;background:linear-gradient(90deg,#08cfe7,#5aa9ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.kick{position:absolute;left:0;right:0;top:722px;text-align:center;font-size:28px;font-weight:600;letter-spacing:.2em;color:#7ee4f5}
+.risco{position:absolute;left:470px;width:140px;top:776px;height:5px;border-radius:3px;background:#f2a911}
+.tag{position:absolute;left:170px;right:170px;top:800px;text-align:center;font-size:37px;line-height:1.3;color:#d3e0f8;text-wrap:balance}
+.pill{position:absolute;left:0;right:0;top:924px;display:flex;justify-content:center}
+.pill span{display:inline-flex;align-items:center;gap:14px;padding:12px 30px 12px 24px;border-radius:999px;border:2px solid rgba(242,169,17,.75);background:rgba(242,169,17,.12);color:#ffd978;font-size:29px;font-weight:600;letter-spacing:.02em}
+.pill svg{width:35px;height:35px}
+.apps{position:absolute;left:0;top:1040px;width:1080px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;column-gap:36px;row-gap:48px;padding:0 66px}
+.app{width:210px;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit}
+.sq{width:210px;height:210px;border-radius:34%;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(150deg,#0b47c4 0%,#0a2f8f 50%,#061a4a 100%);
+ border:3px solid rgba(8,207,231,.75);box-shadow:0 22px 40px rgba(0,0,0,.45),0 0 28px rgba(8,207,231,.18),inset 0 2px 0 rgba(255,255,255,.25),inset 0 -14px 28px rgba(0,0,0,.25)}
+.cta .sq{background:linear-gradient(150deg,#ffe08a 0%,#f2a911 55%,#c98a0a 100%);border-color:rgba(255,255,255,.6);box-shadow:0 22px 40px rgba(0,0,0,.45),0 0 34px rgba(242,169,17,.35),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -14px 28px rgba(120,70,0,.25)}
+.sq svg{width:104px;height:104px}
+.rot{margin-top:20px;font-size:30px;line-height:1.15;font-weight:600;letter-spacing:.02em;color:#e8f1ff}
+.cta .rot{color:#ffd978}
+.rodape{position:absolute;left:0;right:0;top:1722px;text-align:center;font-size:30px;line-height:1.5;letter-spacing:.05em;color:#8fb2e6}
+.rodape b{font-size:38px;color:#f2a911;letter-spacing:.08em}
+.barra{position:absolute;left:82px;width:916px;top:1832px;height:10px;border-radius:5px;background:linear-gradient(90deg,transparent,#08cfe7 30%,#f2a911 70%,transparent)}
+</style></head><body>
+<div id="cena"><div id="palco">
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gelo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#bff3fb"/><stop offset="1" stop-color="#5fd8ec"/></linearGradient>
+<linearGradient id="marinho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a2f8f"/><stop offset="1" stop-color="#061a4a"/></linearGradient>
+<linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#f2a911"/><stop offset="1" stop-color="#c98a0a"/></linearGradient>
+<pattern id="hex" width="69.282" height="120" patternUnits="userSpaceOnUse"><path d="M34.641 0L69.282 20L69.282 60L34.641 80L0.0 60L0.0 20Z M0 60L34.641 80L34.641 120L0 140L-34.641 120L-34.641 80Z M69.282 60L103.923 80L103.923 120L69.282 140L34.641 120L34.641 80Z" fill="none" stroke="#5fb0ff" stroke-opacity=".16" stroke-width="1.6"/></pattern></defs></svg>
+<svg class="favos" width="1080" height="1920"><rect width="1080" height="1920" fill="url(#hex)"/></svg>
+<div class="selo"><img src="logo.webp" alt="Fortaleza Move" width="367" height="400"></div>
+<div class="nome"><b>FORTALEZA</b><i>MOVE</i></div>
+<div class="kick">PASSAGEIROS · MOTO · ENCOMENDAS</div>
+<div class="risco"></div>
+<div class="tag">Corridas e encomendas, do jeito da nossa cidade.</div>
+<div class="pill"><span><svg viewBox="0 0 24 24"><path fill="url(#ouro)" d="M17,19H7V5H17M17,1H7C5.89,1 5,1.89 5,3V21A2,2 0 0,0 7,23H17A2,2 0 0,0 19,21V3C19,1.89 18.1,1 17,1Z"/></svg>Aplicativos em breve na Google Play</span></div>
+<div class="apps"><a class="app" href="https://wa.me/5564992660010?text=Ol%C3%A1%21%20Vim%20pelo%20cart%C3%A3o%20digital%20da%20Fortaleza%20Move."><span class="sq"><svg viewBox="0 0 24 24"><path fill="url(#gelo)" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="rot">WhatsApp</span></a><a class="app cta" href="https://wa.me/5564992660010?text=Ol%C3%A1%21%20Vim%20pelo%20cart%C3%A3o%20digital%20da%20Fortaleza%20Move%20e%20quero%20ser%20motorista%20parceiro."><span class="sq"><svg viewBox="0 0 24 24"><path fill="url(#marinho)" d="M13,19.92C14.8,19.7 16.35,18.95 17.65,17.65C18.95,16.35 19.7,14.8 19.92,13H16.92C16.7,14 16.24,14.84 15.54,15.54C14.84,16.24 14,16.7 13,16.92V19.92M10,8H14L17,11H19.92C19.67,9.05 18.79,7.38 17.27,6C15.76,4.66 14,4 12,4C10,4 8.24,4.66 6.73,6C5.21,7.38 4.33,9.05 4.08,11H7L10,8M11,19.92V16.92C10,16.7 9.16,16.24 8.46,15.54C7.76,14.84 7.3,14 7.08,13H4.08C4.3,14.77 5.05,16.3 6.35,17.6C7.65,18.9 9.2,19.67 11,19.92M12,2C14.75,2 17.1,3 19.05,4.95C21,6.9 22,9.25 22,12C22,14.75 21,17.1 19.05,19.05C17.1,21 14.75,22 12,22C9.25,22 6.9,21 4.95,19.05C3,17.1 2,14.75 2,12C2,9.25 3,6.9 4.95,4.95C6.9,3 9.25,2 12,2Z"/></svg></span><span class="rot">Quero ser motorista</span></a><a class="app" href="tel:+5564992660010"><span class="sq"><svg viewBox="0 0 24 24"><path fill="url(#gelo)" d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg></span><span class="rot">Ligar</span></a><a class="app" href="mailto:fortalezamovegtba@gmail.com"><span class="sq"><svg viewBox="0 0 24 24"><path fill="url(#gelo)" d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z"/></svg></span><span class="rot">E-mail</span></a><a class="app" href="https://www.instagram.com/fortaleza_move_gtba/"><span class="sq"><svg viewBox="0 0 24 24"><path fill="url(#gelo)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="rot">Instagram</span></a><a class="app" href="https://www.facebook.com/profile.php?id=61596432911296"><span class="sq"><svg viewBox="0 0 24 24"><path fill="url(#gelo)" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span><span class="rot">Facebook</span></a><a class="app" href="https://move.fortalezadigitalsecurity.com.br"><span class="sq"><svg viewBox="0 0 24 24"><path fill="url(#gelo)" d="M17.9,17.39C17.64,16.59 16.89,16 16,16H15V13A1,1 0 0,0 14,12H8V10H10A1,1 0 0,0 11,9V7H13A2,2 0 0,0 15,5V4.59C17.93,5.77 20,8.64 20,12C20,14.08 19.2,15.97 17.9,17.39M11,19.93C7.05,19.44 4,16.08 4,12C4,11.38 4.08,10.78 4.21,10.21L9,15V16A2,2 0 0,0 11,18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg></span><span class="rot">Site</span></a></div>
+<div class="rodape"><b>(64) 99266-0010</b><br>move.fortalezadigitalsecurity.com.br</div>
+<div class="barra"></div>
+</div></div>
+<script src="whatsapp.js"></script>
+<script src="cartao.js"></script>
+</body></html>
