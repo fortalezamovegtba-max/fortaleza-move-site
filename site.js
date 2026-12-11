@@ -252,14 +252,18 @@
 })();
 
 // WhatsApp: abre o aplicativo sem passar pela página intermediária do wa.me (que deixava a tela em branco).
-//  - Android no Chrome: "intent" do Chrome (sem o app, o próprio Chrome abre o wa.me).
-//  - App instalado (Android ou iPhone): esquema whatsapp://; se nada acontecer em 2 s, abre o wa.me.
-//  - Safari no iPhone, computador e navegadores embutidos (Instagram, Facebook): link normal do wa.me.
+//  - Android (Chrome e similares): "intent" SEM fixar o aplicativo. Se o celular tem WhatsApp e WhatsApp Business,
+//    o Android pergunta qual usar (o botão "Sempre" guarda a escolha). Sem o aplicativo, o Android abre o wa.me.
+//    Vale também para o Chrome em "site para computador" (o navegador diz Linux, mas a tela é de toque).
+//  - Aplicativo instalado (PWA) no Android ou iPhone: esquema whatsapp://; se nada acontecer em 2 s, abre o wa.me.
+//  - Outros celulares (Safari, navegadores embutidos do Instagram/Facebook): wa.me na MESMA aba, nunca em aba nova em branco.
+//  - Computador: link normal do wa.me em aba nova.
 (function () {
-  var ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/i.test(ua);
+  var toque = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
+  var android = /Android/i.test(ua) || (/Linux/.test(ua) && toque);
   var instalado = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   var webview = /; wv\)|FBAN|FBAV|Instagram|Line\//i.test(ua);   // navegador embutido em outros apps: "intent" pode não funcionar
-  if (webview || !(android || (ios && instalado))) return;  // Safari, computador e navegadores embutidos: link normal do wa.me
   var ocupado = false;
   function disparar(url) {
     var l = document.createElement("a");
@@ -269,18 +273,19 @@
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href*='wa.me/']");
-    if (!a) return;
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var m = a.href.match(/wa\.me\/(\d+)(?:\?text=([^&#]*))?/);
-    if (!m) return;
+    var atalho = !!m && !webview && (android || (ios && instalado));
+    if (!atalho) { if (toque) a.target = "_self"; return; }   // sem atalho: celular abre na mesma aba; computador segue o link normal
     e.preventDefault();
     if (ocupado) return;                                  // evita toque duplo abrir duas vezes
     ocupado = true; setTimeout(function () { ocupado = false; }, 2500);
     var q = "phone=" + m[1] + (m[2] ? "&text=" + m[2] : "");
     if (android && !instalado) {
-      disparar("intent://send?" + q + "#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=" + encodeURIComponent(a.href) + ";end");
+      location.href = "intent://send?" + q + "#Intent;scheme=whatsapp;S.browser_fallback_url=" + encodeURIComponent(a.href) + ";end";
       return;
     }
-    // app instalado: só cai para o wa.me se a página continuar à vista e em primeiro plano
+    // aplicativo instalado: só cai para o wa.me se a página continuar à vista e em primeiro plano
     var saiu = false, marca = function () { saiu = true; };
     window.addEventListener("pagehide", marca, { once: true });
     window.addEventListener("blur", marca, { once: true });
@@ -288,7 +293,7 @@
     disparar("whatsapp://send?" + q);
     setTimeout(function () {
       window.removeEventListener("pagehide", marca); window.removeEventListener("blur", marca); document.removeEventListener("visibilitychange", marca);
-      if (!saiu && !document.hidden && document.hasFocus()) window.open(a.href, "_blank", "noopener");
+      if (!saiu && !document.hidden && document.hasFocus()) location.href = a.href;
     }, 2000);
   });
 })();

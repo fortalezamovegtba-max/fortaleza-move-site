@@ -36,7 +36,7 @@ window.MOV_CONFIG = {
   DEFAULTS: {
     hero_titulo: "Corridas e encomendas, do jeito da nossa cidade",
     hero_subtitulo: "Transporte de passageiros por aplicativo, mototáxi e entrega de encomendas por moto ou carro. Rápido, seguro e feito para quem mora aqui.",
-    whatsapp: "5564996472794",
+    whatsapp: "5564992660010",
     aviso_topo: "",
     cta_texto: "Dúvidas, parcerias ou cadastro de motorista: fale com a gente pelo WhatsApp ou por e-mail.",
     email_gmail: "",
