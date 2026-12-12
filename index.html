@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://dluphbekvokxdanrkmqx.supabase.co; connect-src 'self' https://dluphbekvokxdanrkmqx.supabase.co; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xefeimjmvofeujcqlnuv.supabase.co; connect-src 'self' https://xefeimjmvofeujcqlnuv.supabase.co; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fortaleza Move — Corridas, mototáxi e encomendas</title>
@@ -59,7 +59,7 @@
   </div>
 </div>
 
-<section>
+<section data-sec="areas">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Escolha sua área</span>
@@ -74,7 +74,7 @@
   </div>
 </section>
 
-<section id="aplicativos" class="apps-area">
+<section id="aplicativos" class="apps-area" data-sec="aplicativos">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Aplicativos</span>
@@ -96,7 +96,17 @@
   </div>
 </section>
 
-<section style="background:#fff">
+<section data-sec="galeria" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Fotos</span>
+      <h2>Galeria</h2>
+    </div>
+    <div id="galeria" class="galeria"></div>
+  </div>
+</section>
+
+<section style="background:#fff" data-sec="novidades">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Novidades</span>
@@ -108,7 +118,7 @@
   </div>
 </section>
 
-<section>
+<section data-sec="cidades">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Onde já atendemos</span>
@@ -118,11 +128,22 @@
   </div>
 </section>
 
-<section class="cta"><div class="wrap">
+<section class="cta" data-sec="contato"><div class="wrap">
   <h2>Vamos conversar?</h2>
   <p id="cta-texto">Dúvidas, parcerias ou cadastro de motorista: fale com a gente pelo WhatsApp ou por e-mail.</p>
   <a class="btn btn-navy" data-wa="Olá! Vim pelo site da Fortaleza Move." href="https://wa.me/5564992660010?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Fortaleza%20Move.">Abrir WhatsApp</a>
   <div class="btns btns-email" data-emails hidden><a class="btn btn-navy" data-email="gmail" hidden>✉️ E-mail (Gmail)</a><a class="btn btn-navy" data-email="hotmail" hidden>✉️ E-mail (Hotmail)</a></div>
+
+  <form id="form-contato" class="form-contato" novalidate>
+    <h3 id="form-titulo">Prefere que a gente te chame?</h3>
+    <p id="form-texto">Deixe seu nome e um telefone ou e-mail. A equipe responde pelo WhatsApp ou e-mail.</p>
+    <label for="fc-nome">Seu nome</label><input id="fc-nome" type="text" maxlength="120" autocomplete="name">
+    <label for="fc-contato">Telefone ou e-mail</label><input id="fc-contato" type="text" maxlength="160" autocomplete="tel">
+    <label for="fc-msg">Mensagem (opcional)</label><textarea id="fc-msg" rows="3" maxlength="2000"></textarea>
+    <input id="fc-site" class="armadilha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button id="fc-enviar" class="btn btn-gold" type="submit">Enviar</button>
+    <div id="fc-retorno" class="fc-retorno" role="status" aria-live="polite"></div>
+  </form>
 </div></section>
 </main>
 <nav class="bottomnav" aria-label="Navegação do aplicativo"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h4.5v-6h4v6h4.5V10"/></svg><span>Início</span></a><a href="passageiro.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 15.5 6.6 10.6A2 2 0 0 1 8.5 9.2h7a2 2 0 0 1 1.9 1.4L19 15.5"/><rect x="3" y="15.5" width="18" height="4.5" rx="1.6"/><path d="M6.5 17.7h.01M17.5 17.7h.01"/></svg><span>Passageiro</span></a><a href="motorista.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M3.4 10.6 9.8 11.4M20.6 10.6l-6.4.8M12 14.2V21"/></svg><span>Motorista</span></a><a href="comercio.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 8h13.6l-1 12H6.2l-1-12z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Comércio</span></a><a href="novidades.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l7 4V6L7 10H4z"/><path d="M17.2 9.2a4 4 0 0 1 0 5.6"/></svg><span>Novidades</span></a></nav>
@@ -133,7 +154,7 @@
   <p>© <span id="ano">2026</span> Fortaleza Move — plataforma desenvolvida pela <a href="https://fortalezadigitalsecurity.com.br" rel="noopener">Fortaleza Digital Security</a>.</p>
 </footer>
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Publicação"><div class="box"></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js" integrity="sha384-dGnL7r9uccC9TdSdE05clTJ6esxMU42XBQ1/BWLzKQOBi7qR1aCMRIi0LzUmexIg" crossorigin="anonymous"></script>
+<script src="supabase.js"></script>
 <script src="config.js"></script>
 <script src="site.js"></script>
 </body>
