@@ -1,9 +1,9 @@
 // Service worker da Fortaleza Move.
 // Estratégia: rede primeiro (o site sempre mostra a versão mais nova) e, sem internet, usa a cópia guardada.
 // Não guarda nada do painel administrativo nem de outros domínios (Supabase).
-var VERSAO = "fm-v17";
+var VERSAO = "fm-v19";
 var BASICO = ["./", "index.html", "passageiro.html", "motorista.html", "comercio.html", "novidades.html",
-  "404.html", "style.css", "site.js", "config.js", "logo.png", "icon-192.png"];
+  "404.html", "style.css", "site.js", "config.js", "supabase.js", "logo.png", "icon-192.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(BASICO); }).then(function () { return self.skipWaiting(); }));
@@ -22,7 +22,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;                       // Supabase e CDN passam direto
-  if (/\/admin(\.html|\.js)?$/.test(url.pathname)) return;               // painel nunca é guardado
+  if (/\/(admin(\.html|\.js)?|painel\/.*)$/.test(url.pathname)) return;     // painel nunca é guardado
   e.respondWith(
     caches.match(req).then(function (guardado) {
       // CSS, JS e imagens: sempre confere com o servidor (no-cache = revalida), para o app nunca ficar preso em versão antiga.

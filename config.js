@@ -1,8 +1,8 @@
 // Configuração pública do site (a chave "anon" é pública por padrão; a segurança fica nas regras RLS do banco).
 window.MOV_CONFIG = {
-  SUPABASE_URL: "https://dluphbekvokxdanrkmqx.supabase.co",
-  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsdXBoYmVrdm9reGRhbnJrbXF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1NDcwMDQsImV4cCI6MjEwNzEyMzAwNH0.efXkFMdRZTffams6Y4Sh7AdfcRPCZBa0bRHpQ1Xt-eE",
-  BUCKET: "site-fortaleza-move",
+  SUPABASE_URL: "https://xefeimjmvofeujcqlnuv.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhlZmVpbWptdm9mZXVqY3FsbnV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MTc3MjEsImV4cCI6MjEwOTQ5MzcyMX0.tUG3lRZ2QpOUTvnNl7zN-qbRCjlpv-y0VBz-uK1fEvA",
+  BUCKET: "site-fotos",
   // Aplicativos oficiais (nome do pacote na Google Play). Só o link destes pacotes é aceito.
   APPS: {
     passageiro: "br.com.fortalezadigitalsecurity.move.passageiro",
@@ -20,11 +20,11 @@ window.MOV_CONFIG = {
       return "https://play.google.com/store/apps/details?id=" + pacote;
     } catch (e) { return ""; }
   },
-  // Foto de aplicativo só vale se estiver na pasta "apps/" do depósito do próprio site.
+  // Foto só vale se estiver na pasta do próprio site (move/) no depósito de fotos.
   fotoOficial: function (url) {
-    var base = this.SUPABASE_URL + "/storage/v1/object/public/" + this.BUCKET + "/apps/";
+    var base = this.SUPABASE_URL + "/storage/v1/object/public/" + this.BUCKET + "/move/";
     url = String(url || "");
-    return url.indexOf(base) === 0 && /^[A-Za-z0-9._-]+\.(jpg|png|webp)$/.test(url.slice(base.length)) ? url : "";
+    return url.indexOf(base) === 0 && /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/.test(url.slice(base.length)) ? url : "";
   },
   // E-mail de contato: só um endereço simples (nada de "?assunto=", espaços ou dois endereços). Inválido devolve "".
   emailValido: function (texto) {
@@ -39,6 +39,8 @@ window.MOV_CONFIG = {
     whatsapp: "5564992660010",
     aviso_topo: "",
     cta_texto: "Dúvidas, parcerias ou cadastro de motorista: fale com a gente pelo WhatsApp ou por e-mail.",
+    form_titulo: "Prefere que a gente te chame?",
+    form_texto: "Deixe seu nome e um telefone ou e-mail. A equipe responde pelo WhatsApp ou e-mail.",
     email_gmail: "",
     email_hotmail: "",
     cidades: "",

@@ -5,11 +5,10 @@
   var cfg = Object.assign({}, D);
 
   // Cópia local (só dados públicos) para o site continuar útil se o Supabase ou a internet falharem.
-  var CHAVE_CACHE = "fm-dados-v1";
+  var CHAVE_CACHE = "fm-dados-v2";
   function lerCache() { try { return JSON.parse(localStorage.getItem(CHAVE_CACHE) || "{}") || {}; } catch (e) { return {}; } }
   function gravarCache(parte) { try { var c = lerCache(); Object.assign(c, parte); localStorage.setItem(CHAVE_CACHE, JSON.stringify(c)); } catch (e) {} }
-  function mesclar(lista) { (lista || []).forEach(function (row) { if (row && row.valor != null && row.valor !== "") cfg[row.chave] = row.valor; }); }
-  mesclar(lerCache().textos);
+  function mesclar(lista) { (lista || []).forEach(function (row) { if (row && row.value != null && row.value !== "") cfg[row.key] = row.value; }); }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -20,7 +19,7 @@
     var n = String(cfg.whatsapp || D.whatsapp).replace(/\D/g, "");
     return "https://wa.me/" + n + (texto ? "?text=" + encodeURIComponent(texto) : "");
   }
-  function safeImg(u) { return /^https:\/\//i.test(u || "") ? u : ""; }
+  function safeImg(u) { return C.fotoOficial(u); }   // só foto guardada na pasta deste site no depósito de fotos
   function dataBR(iso) {
     try { return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" }); }
     catch (e) { return ""; }
@@ -48,6 +47,8 @@
     set("hero-titulo", cfg.hero_titulo);
     set("hero-sub", cfg.hero_subtitulo);
     set("cta-texto", cfg.cta_texto);
+    set("form-titulo", cfg.form_titulo);
+    set("form-texto", cfg.form_texto);
     document.querySelectorAll("[data-wa]").forEach(function (a) {
       a.href = wa(a.getAttribute("data-wa"));
       a.target = "_blank"; a.rel = "noopener";
@@ -96,16 +97,92 @@
     });
   }
 
+  var SITE = "move";
+  // Aplica os dados do banco (textos, ordem das seções, cidades, aplicativos e galeria) na página.
+  function aplicarDados(d) {
+    cfg = Object.assign({}, D);
+    mesclar(d.textos);
+    var itens = d.itens || [], fotos = d.fotos || [];
+    cfg.cidades = itens.filter(function (i) { return i.colecao === "cidades"; })
+      .map(function (i) { return String(i.titulo || "").replace(/,/g, " ").trim(); }).filter(Boolean).join(",");
+    itens.filter(function (i) { return i.colecao === "apps"; }).forEach(function (it) {
+      var k = it.extra && it.extra.app;
+      if (!k || !C.APPS[k]) return;
+      if (it.texto) cfg["app_" + k + "_texto"] = it.texto;
+      cfg["app_" + k + "_link"] = it.link || "";
+      var f = fotos.filter(function (x) { return x.grupo === "item-apps" && x.ref === it.id; })[0];
+      cfg["app_" + k + "_foto"] = f ? f.url : "";
+    });
+    aplicarTextos();
+    aplicarSecoes(d.settings, fotos);
+  }
+  // Ordem e visibilidade das seções (definidas no painel) e galeria de fotos.
+  function aplicarSecoes(s, fotos) {
+    var lista = (fotos || []).filter(function (f) { return f.grupo === "galeria" && C.fotoOficial(f.url); });
+    var box = document.getElementById("galeria");
+    if (box) {
+      box.textContent = "";
+      lista.forEach(function (f) {
+        var im = document.createElement("img");
+        im.src = f.url; im.alt = f.alt || ""; im.loading = "lazy"; im.decoding = "async";
+        box.appendChild(im);
+      });
+    }
+    var main = document.getElementById("conteudo");
+    if (!main) return;
+    var secs = {};
+    main.querySelectorAll(":scope > [data-sec]").forEach(function (el) { secs[el.getAttribute("data-sec")] = el; });
+    var off = String((s && s.sections_off) || "").split(",");
+    var ord = String((s && s.sections_order) || "").split(",").filter(function (x) { return secs[x]; });
+    ord.forEach(function (id) { main.appendChild(secs[id]); });
+    Object.keys(secs).forEach(function (id) {
+      secs[id].hidden = (id !== "contato" && off.indexOf(id) >= 0) || (id === "galeria" && !lista.length);
+    });
+  }
+
   async function carregarTextos() {
     if (!sb) return;
     try {
-      var r = await sb.from("site_settings").select("chave,valor");
-      if (r.error) throw r.error;
-      cfg = Object.assign({}, D);                 // o que veio do servidor vale (inclui cidades removidas)
-      mesclar(r.data);
-      gravarCache({ textos: r.data || [] });
+      var r = await Promise.all([
+        sb.from("site_texts").select("key,value").eq("site", SITE),
+        sb.from("site_settings").select("sections_order,sections_off").eq("site", SITE).maybeSingle(),
+        sb.from("site_itens").select("id,colecao,titulo,texto,link,extra,position").eq("site", SITE).in("colecao", ["cidades", "apps"]).order("position"),
+        sb.from("site_fotos").select("id,grupo,ref,url,alt,position").eq("site", SITE).in("grupo", ["galeria", "item-apps"]).order("position")
+      ]);
+      r.forEach(function (x) { if (x.error) throw x.error; });
+      var d = { textos: r[0].data || [], settings: r[1].data || null, itens: r[2].data || [], fotos: r[3].data || [] };
+      gravarCache({ dados: d });
+      aplicarDados(d);
     } catch (e) { /* mantém a última cópia salva ou os textos padrão */ }
-    aplicarTextos();
+  }
+
+  // Formulário "Prefere que a gente te chame?": grava em site_leads (o painel avisa quem recebeu).
+  function iniciarFormulario() {
+    var form = document.getElementById("form-contato");
+    if (!form) return;
+    var ret = document.getElementById("fc-retorno"), btn = document.getElementById("fc-enviar"), enviando = false, espera = 0;
+    function dizer(txt, erro) { ret.textContent = txt; ret.className = "fc-retorno" + (erro ? " erro" : " ok"); }
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (enviando) return;
+      if (document.getElementById("fc-site").value) { dizer("Recebemos! Em breve a equipe fala com você."); return; }   // robô: finge que deu certo
+      var nome = document.getElementById("fc-nome").value.trim(), contato = document.getElementById("fc-contato").value.trim(), msg = document.getElementById("fc-msg").value.trim();
+      var digitos = contato.replace(/\D/g, "");
+      var contatoOk = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(contato) || (digitos.length >= 10 && digitos.length <= 13 && contato.length <= 30);
+      if (nome.length < 2) return dizer("Digite o seu nome.", true);
+      if (!contatoOk) return dizer("Digite um telefone com DDD ou um e-mail válido.", true);
+      if (msg.length > 2000) return dizer("A mensagem passou de 2000 caracteres.", true);
+      if (Date.now() < espera) return dizer("Sua mensagem já foi enviada. Aguarde um instante para enviar outra.", true);
+      if (!navigator.onLine || !sb) return dizer("Sem internet agora. Tente de novo ou fale pelo WhatsApp.", true);
+      enviando = true; btn.disabled = true; dizer("Enviando…");
+      try {
+        var r = await sb.from("site_leads").insert({ site: SITE, nome: nome, contato: contato, mensagem: msg, origem: "site" });
+        if (r.error) throw r.error;
+        form.reset(); espera = Date.now() + 20000; dizer("Recebemos! Em breve a equipe fala com você.");
+      } catch (err) {
+        dizer(/Muitos envios/i.test(String(err && err.message)) ? "Muitos envios agora. Tente em alguns minutos ou fale pelo WhatsApp." : "Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.", true);
+      } finally { enviando = false; btn.disabled = false; }
+    });
   }
 
   var postsCache = [];
@@ -116,7 +193,7 @@
     var falhou = false, daCopia = false;
     try {
       if (!sb) throw new Error("sem biblioteca");
-      var r = await sb.from("site_posts").select("*").eq("publicado", true)
+      var r = await sb.from("site_posts").select("*").eq("site", SITE).eq("publicado", true)
         .order("destaque", { ascending: false }).order("criado_em", { ascending: false }).limit(limite);
       if (r.error) throw r.error;
       postsCache = r.data || [];
@@ -246,7 +323,9 @@
     if (iosSafari) mostrarFaixa(true);
   })();
 
-  aplicarTextos();
+  var guardado = lerCache().dados;
+  if (guardado) aplicarDados(guardado); else aplicarTextos();
+  iniciarFormulario();
   carregarTextos();
   carregarPosts();
 })();
