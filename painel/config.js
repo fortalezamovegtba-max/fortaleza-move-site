@@ -51,7 +51,6 @@
     posts: { rotulo: "Novidades", categorias: ["Novidades", "Avisos", "Dicas"] },
     secoes: [
       { id: "areas", rotulo: "Escolha sua área (Passageiro, Motorista, Comércio)" },
-      { id: "banner", rotulo: "Banner principal" },
       { id: "aplicativos", rotulo: "Aplicativos" },
       { id: "galeria", rotulo: "Galeria de fotos" },
       { id: "novidades", rotulo: "Novidades" },
