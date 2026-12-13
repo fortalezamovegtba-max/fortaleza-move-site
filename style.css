@@ -279,3 +279,10 @@ footer.rodape [data-email]{overflow-wrap:anywhere}
 .fc-retorno{margin-top:10px;font-weight:700;min-height:1.2em}
 .fc-retorno.ok{color:var(--ok)}
 .fc-retorno.erro{color:var(--danger)}
+
+
+/* Banner principal independente da galeria; mantém a arte inteira sem cortes. */
+.banner-site{padding:12px 0 28px;background:#061a4a}
+.banner-site .wrap{display:flex;justify-content:center}
+.banner-site img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;border-radius:18px}
+@media(max-width:700px){.banner-site{padding:8px 0 20px}.banner-site img{max-height:260px;border-radius:12px}}
