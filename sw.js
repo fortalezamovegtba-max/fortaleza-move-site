@@ -1,9 +1,9 @@
 // Service worker da Fortaleza Move.
 // Estratégia: rede primeiro (o site sempre mostra a versão mais nova) e, sem internet, usa a cópia guardada.
 // Não guarda nada do painel administrativo nem de outros domínios (Supabase).
-var VERSAO = "fm-v19";
+var VERSAO = "fm-v21";
 var BASICO = ["./", "index.html", "passageiro.html", "motorista.html", "comercio.html", "novidades.html",
-  "404.html", "style.css", "site.js", "config.js", "supabase.js", "logo.png", "icon-192.png"];
+  "404.html", "style.css", "site.js", "banner.js", "config.js", "supabase.js", "logo.png", "icon-192.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(BASICO); }).then(function () { return self.skipWaiting(); }));
