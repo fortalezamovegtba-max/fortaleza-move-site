@@ -92,7 +92,7 @@
             try {
               ok(await sb.from("site_fotos").update({ url: urlSubida, alt: "" }).eq("id", atual.id));
             } catch (e) {
-              throw new Error("A imagem nova foi enviada, mas não foi vinculada. O banner anterior foi mantido. " + PN.erroTxt(e, e && e.message));
+              throw new Error("A imagem nova foi enviada, mas não foi vinculada. O banner anterior foi mantido; a imagem nova pode ficar sem uso no armazenamento. " + PN.erroTxt(e, e && e.message));
             }
             atual.url = urlSubida; atual.alt = ""; feitas++;
           } else {
