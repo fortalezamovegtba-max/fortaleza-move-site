@@ -34,7 +34,10 @@
         { k: "apps_texto", rotulo: "Frase da área de aplicativos", linhas: 2, max: 200, padrao: "Baixe somente pelos botões oficiais desta página, direto da Google Play." }
       ] }
     ],
-    fotos: [ { grupo: "galeria", rotulo: "Galeria de fotos (página inicial)", max: 12, dica: "Aparecem na seção “Galeria”. Sem fotos, a seção some sozinha." } ],
+    fotos: [
+      { grupo: "banner", rotulo: "Banner principal", max: 1, substituir: true, maxLado: 1800, dica: "Uma imagem larga no topo do site. Trocar substitui somente este banner; esconder tira do site sem apagar." },
+      { grupo: "galeria", rotulo: "Galeria de fotos (página inicial)", max: 12, dica: "Aparecem na seção “Galeria”. Sem fotos, a seção some sozinha." }
+    ],
     colecoes: [
       { id: "apps", rotulo: "Aplicativos", singular: "aplicativo", fixo: true, fotos: 1, maxLado: 1200,
         ajuda: "Dois aplicativos: Passageiro e Motorista. Quando o app estiver na Google Play, cole o link da página dele e o botão aparece no site. Link vazio = “Em breve”.",
@@ -48,6 +51,7 @@
     posts: { rotulo: "Novidades", categorias: ["Novidades", "Avisos", "Dicas"] },
     secoes: [
       { id: "areas", rotulo: "Escolha sua área (Passageiro, Motorista, Comércio)" },
+      { id: "banner", rotulo: "Banner principal" },
       { id: "aplicativos", rotulo: "Aplicativos" },
       { id: "galeria", rotulo: "Galeria de fotos" },
       { id: "novidades", rotulo: "Novidades" },
