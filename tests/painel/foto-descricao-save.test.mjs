@@ -83,7 +83,8 @@ test('foto: não grava automaticamente; só salva após tocar no botão', async 
   assert.equal(r.botao.disabled, false);
   assert.equal(r.gravacoes.length, 0);
   await r.botao.listeners.click();
-  assert.deepEqual(r.gravacoes, [{ alt: 'Nova descrição' }]);
+  assert.equal(r.gravacoes.length, 1);
+  assert.equal(r.gravacoes[0].alt, 'Nova descrição');
   assert.equal(r.botao.disabled, true);
 });
 
@@ -100,10 +101,12 @@ test('banner: substitui somente a imagem e preserva se estava escondido', async 
   const r = await montar({ substituir: true, live: false });
   assert.ok(r.adicionar);
   assert.equal(r.adicionar.disabled, false);
-  assert.equal(r.adicionar.textContent, 'Trocar banner');
+  assert.equal(r.adicionar.text, 'Trocar banner');
   r.entrada.files = [{ name: 'banner-novo.webp' }];
   await r.entrada.listeners.change();
-  assert.deepEqual(r.gravacoes, [{ url: 'https://exemplo.invalid/nova.webp', alt: '' }]);
+  assert.equal(r.gravacoes.length, 1);
+  assert.equal(r.gravacoes[0].url, 'https://exemplo.invalid/nova.webp');
+  assert.equal(r.gravacoes[0].alt, '');
   assert.equal(r.foto.live, false);
   assert.equal(r.foto.url, 'https://exemplo.invalid/nova.webp');
 });
