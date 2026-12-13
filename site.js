@@ -5,7 +5,7 @@
   var cfg = Object.assign({}, D);
 
   // Cópia local (só dados públicos) para o site continuar útil se o Supabase ou a internet falharem.
-  var CHAVE_CACHE = "fm-dados-v2";
+  var CHAVE_CACHE = "fm-dados-v3";
   function lerCache() { try { return JSON.parse(localStorage.getItem(CHAVE_CACHE) || "{}") || {}; } catch (e) { return {}; } }
   function gravarCache(parte) { try { var c = lerCache(); Object.assign(c, parte); localStorage.setItem(CHAVE_CACHE, JSON.stringify(c)); } catch (e) {} }
   function mesclar(lista) { (lista || []).forEach(function (row) { if (row && row.value != null && row.value !== "") cfg[row.key] = row.value; }); }
@@ -102,7 +102,7 @@
   function aplicarDados(d) {
     cfg = Object.assign({}, D);
     mesclar(d.textos);
-    var itens = d.itens || [], fotos = d.fotos || [];
+    var itens = (d.itens || []).filter(function (i) { return i.live === true; });\n    var fotos = (d.fotos || []).filter(function (f) { return f.live === true; });
     cfg.cidades = itens.filter(function (i) { return i.colecao === "cidades"; })
       .map(function (i) { return String(i.titulo || "").replace(/,/g, " ").trim(); }).filter(Boolean).join(",");
     itens.filter(function (i) { return i.colecao === "apps"; }).forEach(function (it) {
@@ -110,7 +110,7 @@
       if (!k || !C.APPS[k]) return;
       if (it.texto) cfg["app_" + k + "_texto"] = it.texto;
       cfg["app_" + k + "_link"] = it.link || "";
-      var f = fotos.filter(function (x) { return x.grupo === "item-apps" && x.ref === it.id; })[0];
+      var f = fotos.filter(function (x) { return x.live === true && x.grupo === "item-apps" && x.ref === it.id; })[0];
       cfg["app_" + k + "_foto"] = f ? f.url : "";
     });
     aplicarTextos();
@@ -118,7 +118,7 @@
   }
   // Ordem e visibilidade das seções (definidas no painel) e galeria de fotos.
   function aplicarSecoes(s, fotos) {
-    var lista = (fotos || []).filter(function (f) { return f.grupo === "galeria" && C.fotoOficial(f.url); });
+    var lista = (fotos || []).filter(function (f) { return f.live === true && f.grupo === "galeria" && C.fotoOficial(f.url); });
     var box = document.getElementById("galeria");
     if (box) {
       box.textContent = "";
@@ -146,8 +146,8 @@
       var r = await Promise.all([
         sb.from("site_texts").select("key,value").eq("site", SITE),
         sb.from("site_settings").select("sections_order,sections_off").eq("site", SITE).maybeSingle(),
-        sb.from("site_itens").select("id,colecao,titulo,texto,link,extra,position").eq("site", SITE).in("colecao", ["cidades", "apps"]).order("position"),
-        sb.from("site_fotos").select("id,grupo,ref,url,alt,position").eq("site", SITE).in("grupo", ["galeria", "item-apps"]).order("position")
+        sb.from("site_itens").select("id,colecao,titulo,texto,link,extra,position,live").eq("site", SITE).eq("live", true).in("colecao", ["cidades", "apps"]).order("position"),
+        sb.from("site_fotos").select("id,grupo,ref,url,alt,position,live").eq("site", SITE).eq("live", true).in("grupo", ["galeria", "item-apps"]).order("position")
       ]);
       r.forEach(function (x) { if (x.error) throw x.error; });
       var d = { textos: r[0].data || [], settings: r[1].data || null, itens: r[2].data || [], fotos: r[3].data || [] };
