@@ -15,7 +15,7 @@ test('banner público só carrega registro publicado do grupo banner da Move', (
 
 test('painel encaminha a opção substituir ao componente de fotos', () => {
   const conteudo = readFileSync(new URL('../../painel/abas-conteudo.js', import.meta.url), 'utf8');
-  assert.match(conteudo, /PN\\.fotos\\(\\{ grupo: g\\.grupo, max: g\\.max, substituir: g\\.substituir/);
+  assert.match(conteudo, /PN\.fotos\(\{ grupo: g\.grupo, max: g\.max, substituir: g\.substituir/);
 });
 
 test('banner tem gerenciador separado e limite de uma imagem substituível', () => {
