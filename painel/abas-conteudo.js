@@ -162,7 +162,7 @@
     el.appendChild(h("p", { class: "dica", text: "Toda foto é reduzida e refeita no envio (some a localização e os dados do aparelho). Aceita JPG, PNG e WEBP." }));
     el.appendChild(nota());
     for (var i = 0; i < C.fotos.length; i++) {
-      var g = C.fotos[i], comp = PN.fotos({ grupo: g.grupo, max: g.max, rotulo: g.rotulo, dica: g.dica, maxLado: g.maxLado });
+      var g = C.fotos[i], comp = PN.fotos({ grupo: g.grupo, max: g.max, substituir: g.substituir, rotulo: g.rotulo, dica: g.dica, maxLado: g.maxLado });
       var caixa = h("section", { class: "grupo caixa" }, comp); el.appendChild(caixa); await comp.carregar();
     }
   } });
