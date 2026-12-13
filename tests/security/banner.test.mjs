@@ -28,3 +28,7 @@ test('a página inicial possui área independente para o banner', () => {
   assert.match(index, /id="banner-img"/);
   assert.match(index, /<script src="banner\.js"><\/script>/);
 });
+
+test('o banner fica acima do bloco de apresentação', () => {
+  assert.ok(index.indexOf('id="banner-area"') < index.indexOf('class="hero"'));
+});
