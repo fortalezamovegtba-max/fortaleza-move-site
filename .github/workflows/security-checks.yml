@@ -3,6 +3,7 @@ name: Verificacoes de seguranca do site
 on:
   push:
     branches:
+      - main
       - security/honor-hidden-content
       - integration/security-content-banner-turnstile
   pull_request:
