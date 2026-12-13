@@ -69,7 +69,8 @@ async function montar({ falhar = false, substituir = false, live = true } = {}) 
   await raiz.carregar();
   const campo = buscar(raiz, n => n.tag === 'input' && n.props['aria-label'] === 'Descrição da foto 1');
   const botao = buscar(raiz, n => n.tag === 'button' && n.props.text === 'Salvar descrição');
-  const entrada = buscar(raiz, n => n.tag === 'input' && n.props.type === 'file');\n  const adicionar = buscar(raiz, n => n.tag === 'button' && (n.text === 'Trocar banner' || n.text === '＋ Adicionar banner'));
+  const entrada = buscar(raiz, n => n.tag === 'input' && n.props.type === 'file');
+  const adicionar = buscar(raiz, n => n.tag === 'button' && (n.text === 'Trocar banner' || n.text === '＋ Adicionar banner'));
   assert.ok(campo, 'campo de descrição deve aparecer');
   assert.ok(botao, 'botão Salvar descrição deve aparecer');
   return { campo, botao, entrada, adicionar, gravacoes, foto, falhar };
