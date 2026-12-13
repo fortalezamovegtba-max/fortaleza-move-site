@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xefeimjmvofeujcqlnuv.supabase.co; connect-src 'self' https://xefeimjmvofeujcqlnuv.supabase.co; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xefeimjmvofeujcqlnuv.supabase.co; connect-src 'self' https://xefeimjmvofeujcqlnuv.supabase.co https://challenges.cloudflare.com; object-src 'none'; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fortaleza Move — Corridas, mototáxi e encomendas</title>
@@ -58,6 +58,12 @@
     </aside>
   </div>
 </div>
+
+<section id="banner-area" class="banner-site" data-sec="banner" hidden aria-label="Banner da Fortaleza Move">
+  <div class="wrap">
+    <img id="banner-img" alt="" loading="lazy" decoding="async">
+  </div>
+</section>
 
 <section data-sec="areas">
   <div class="wrap">
@@ -141,6 +147,7 @@
     <label for="fc-contato">Telefone ou e-mail</label><input id="fc-contato" type="text" maxlength="160" autocomplete="tel">
     <label for="fc-msg">Mensagem (opcional)</label><textarea id="fc-msg" rows="3" maxlength="2000"></textarea>
     <input id="fc-site" class="armadilha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtbLnWuWFTWliyj" data-action="contato"></div>
     <button id="fc-enviar" class="btn btn-gold" type="submit">Enviar</button>
     <div id="fc-retorno" class="fc-retorno" role="status" aria-live="polite"></div>
   </form>
@@ -154,8 +161,10 @@
   <p>© <span id="ano">2026</span> Fortaleza Move — plataforma desenvolvida pela <a href="https://fortalezadigitalsecurity.com.br" rel="noopener">Fortaleza Digital Security</a>.</p>
 </footer>
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Publicação"><div class="box"></div></div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="supabase.js"></script>
 <script src="config.js"></script>
 <script src="site.js"></script>
+<script src="banner.js"></script>
 </body>
 </html>

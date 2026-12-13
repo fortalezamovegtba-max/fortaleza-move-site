@@ -5,7 +5,7 @@
   var cfg = Object.assign({}, D);
 
   // Cópia local (só dados públicos) para o site continuar útil se o Supabase ou a internet falharem.
-  var CHAVE_CACHE = "fm-dados-v2";
+  var CHAVE_CACHE = "fm-dados-v3";
   function lerCache() { try { return JSON.parse(localStorage.getItem(CHAVE_CACHE) || "{}") || {}; } catch (e) { return {}; } }
   function gravarCache(parte) { try { var c = lerCache(); Object.assign(c, parte); localStorage.setItem(CHAVE_CACHE, JSON.stringify(c)); } catch (e) {} }
   function mesclar(lista) { (lista || []).forEach(function (row) { if (row && row.value != null && row.value !== "") cfg[row.key] = row.value; }); }
@@ -102,7 +102,8 @@
   function aplicarDados(d) {
     cfg = Object.assign({}, D);
     mesclar(d.textos);
-    var itens = d.itens || [], fotos = d.fotos || [];
+    var itens = (d.itens || []).filter(function (i) { return i.live === true; });
+    var fotos = (d.fotos || []).filter(function (f) { return f.live === true; });
     cfg.cidades = itens.filter(function (i) { return i.colecao === "cidades"; })
       .map(function (i) { return String(i.titulo || "").replace(/,/g, " ").trim(); }).filter(Boolean).join(",");
     itens.filter(function (i) { return i.colecao === "apps"; }).forEach(function (it) {
@@ -110,7 +111,7 @@
       if (!k || !C.APPS[k]) return;
       if (it.texto) cfg["app_" + k + "_texto"] = it.texto;
       cfg["app_" + k + "_link"] = it.link || "";
-      var f = fotos.filter(function (x) { return x.grupo === "item-apps" && x.ref === it.id; })[0];
+      var f = fotos.filter(function (x) { return x.live === true && x.grupo === "item-apps" && x.ref === it.id; })[0];
       cfg["app_" + k + "_foto"] = f ? f.url : "";
     });
     aplicarTextos();
@@ -118,7 +119,7 @@
   }
   // Ordem e visibilidade das seções (definidas no painel) e galeria de fotos.
   function aplicarSecoes(s, fotos) {
-    var lista = (fotos || []).filter(function (f) { return f.grupo === "galeria" && C.fotoOficial(f.url); });
+    var lista = (fotos || []).filter(function (f) { return f.live === true && f.grupo === "galeria" && C.fotoOficial(f.url); });
     var box = document.getElementById("galeria");
     if (box) {
       box.textContent = "";
@@ -146,8 +147,8 @@
       var r = await Promise.all([
         sb.from("site_texts").select("key,value").eq("site", SITE),
         sb.from("site_settings").select("sections_order,sections_off").eq("site", SITE).maybeSingle(),
-        sb.from("site_itens").select("id,colecao,titulo,texto,link,extra,position").eq("site", SITE).in("colecao", ["cidades", "apps"]).order("position"),
-        sb.from("site_fotos").select("id,grupo,ref,url,alt,position").eq("site", SITE).in("grupo", ["galeria", "item-apps"]).order("position")
+        sb.from("site_itens").select("id,colecao,titulo,texto,link,extra,position,live").eq("site", SITE).eq("live", true).in("colecao", ["cidades", "apps"]).order("position"),
+        sb.from("site_fotos").select("id,grupo,ref,url,alt,position,live").eq("site", SITE).eq("live", true).in("grupo", ["galeria", "item-apps"]).order("position")
       ]);
       r.forEach(function (x) { if (x.error) throw x.error; });
       var d = { textos: r[0].data || [], settings: r[1].data || null, itens: r[2].data || [], fotos: r[3].data || [] };
@@ -165,7 +166,7 @@
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       if (enviando) return;
-      if (document.getElementById("fc-site").value) { dizer("Recebemos! Em breve a equipe fala com você."); return; }   // robô: finge que deu certo
+      var armadilha = document.getElementById("fc-site").value;
       var nome = document.getElementById("fc-nome").value.trim(), contato = document.getElementById("fc-contato").value.trim(), msg = document.getElementById("fc-msg").value.trim();
       var digitos = contato.replace(/\D/g, "");
       var contatoOk = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(contato) || (digitos.length >= 10 && digitos.length <= 13 && contato.length <= 30);
@@ -176,12 +177,33 @@
       if (!navigator.onLine || !sb) return dizer("Sem internet agora. Tente de novo ou fale pelo WhatsApp.", true);
       enviando = true; btn.disabled = true; dizer("Enviando…");
       try {
-        var r = await sb.from("site_leads").insert({ site: SITE, nome: nome, contato: contato, mensagem: msg, origem: "site" });
-        if (r.error) throw r.error;
+        if (!window.turnstile || typeof window.turnstile.getResponse !== "function") {
+          throw new Error("verificacao indisponivel");
+        }
+        var token = window.turnstile.getResponse();
+        if (typeof token !== "string" || !token) {
+          throw new Error("verificacao obrigatoria");
+        }
+        var r = await fetch(C.SUPABASE_URL + "/functions/v1/contato-publico-move", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": C.SUPABASE_ANON_KEY,
+          },
+          body: JSON.stringify({ nome: nome, contato: contato, mensagem: msg, token: token, armadilha: armadilha })
+        });
+        if (!r.ok) throw new Error("envio recusado");
+        var resposta = await r.json();
+        if (!resposta || resposta.ok !== true) throw new Error("envio recusado");
         form.reset(); espera = Date.now() + 20000; dizer("Recebemos! Em breve a equipe fala com você.");
       } catch (err) {
         dizer(/Muitos envios/i.test(String(err && err.message)) ? "Muitos envios agora. Tente em alguns minutos ou fale pelo WhatsApp." : "Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.", true);
-      } finally { enviando = false; btn.disabled = false; }
+      } finally {
+        if (window.turnstile && typeof window.turnstile.reset === "function") {
+          try { window.turnstile.reset(); } catch (e) {}
+        }
+        enviando = false; btn.disabled = false;
+      }
     });
   }
 

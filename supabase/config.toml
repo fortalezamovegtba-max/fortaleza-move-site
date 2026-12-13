@@ -1,0 +1,4 @@
+# Configuração específica da Edge Function pública de contato da Move.
+# A autenticação é feita dentro do handler por origem + Cloudflare Turnstile.
+[functions.contato-publico-move]
+verify_jwt = false
