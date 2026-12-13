@@ -1,6 +1,6 @@
 // Service worker do painel: deixa o painel instalável e abre rápido.
 // Rede primeiro (sempre a versão mais nova); sem internet usa a cópia guardada. Nunca guarda dados do Supabase.
-var VERSAO = "painel-v5";
+var VERSAO = "painel-v6";
 var BASICO = ["./", "index.html", "painel.css", "supabase.js", "config.js", "nucleo.js", "abas-conteudo.js", "abas-gestao.js", "icone-192.png"];
 
 self.addEventListener("install", function (e) {
