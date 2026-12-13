@@ -102,7 +102,8 @@
   function aplicarDados(d) {
     cfg = Object.assign({}, D);
     mesclar(d.textos);
-    var itens = (d.itens || []).filter(function (i) { return i.live === true; });\n    var fotos = (d.fotos || []).filter(function (f) { return f.live === true; });
+    var itens = (d.itens || []).filter(function (i) { return i.live === true; });
+    var fotos = (d.fotos || []).filter(function (f) { return f.live === true; });
     cfg.cidades = itens.filter(function (i) { return i.colecao === "cidades"; })
       .map(function (i) { return String(i.titulo || "").replace(/,/g, " ").trim(); }).filter(Boolean).join(",");
     itens.filter(function (i) { return i.colecao === "apps"; }).forEach(function (it) {
