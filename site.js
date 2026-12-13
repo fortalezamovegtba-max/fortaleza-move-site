@@ -166,7 +166,7 @@
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       if (enviando) return;
-      if (document.getElementById("fc-site").value) { dizer("Recebemos! Em breve a equipe fala com você."); return; }   // robô: finge que deu certo
+      var armadilha = document.getElementById("fc-site").value;
       var nome = document.getElementById("fc-nome").value.trim(), contato = document.getElementById("fc-contato").value.trim(), msg = document.getElementById("fc-msg").value.trim();
       var digitos = contato.replace(/\D/g, "");
       var contatoOk = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(contato) || (digitos.length >= 10 && digitos.length <= 13 && contato.length <= 30);
@@ -177,12 +177,33 @@
       if (!navigator.onLine || !sb) return dizer("Sem internet agora. Tente de novo ou fale pelo WhatsApp.", true);
       enviando = true; btn.disabled = true; dizer("Enviando…");
       try {
-        var r = await sb.from("site_leads").insert({ site: SITE, nome: nome, contato: contato, mensagem: msg, origem: "site" });
-        if (r.error) throw r.error;
+        if (!window.turnstile || typeof window.turnstile.getResponse !== "function") {
+          throw new Error("verificacao indisponivel");
+        }
+        var token = window.turnstile.getResponse();
+        if (typeof token !== "string" || !token) {
+          throw new Error("verificacao obrigatoria");
+        }
+        var r = await fetch(C.SUPABASE_URL + "/functions/v1/contato-publico-move", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": C.SUPABASE_ANON_KEY,
+          },
+          body: JSON.stringify({ nome: nome, contato: contato, mensagem: msg, token: token, armadilha: armadilha })
+        });
+        if (!r.ok) throw new Error("envio recusado");
+        var resposta = await r.json();
+        if (!resposta || resposta.ok !== true) throw new Error("envio recusado");
         form.reset(); espera = Date.now() + 20000; dizer("Recebemos! Em breve a equipe fala com você.");
       } catch (err) {
         dizer(/Muitos envios/i.test(String(err && err.message)) ? "Muitos envios agora. Tente em alguns minutos ou fale pelo WhatsApp." : "Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.", true);
-      } finally { enviando = false; btn.disabled = false; }
+      } finally {
+        if (window.turnstile && typeof window.turnstile.reset === "function") {
+          try { window.turnstile.reset(); } catch (e) {}
+        }
+        enviando = false; btn.disabled = false;
+      }
     });
   }
 
