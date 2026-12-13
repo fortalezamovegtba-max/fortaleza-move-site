@@ -28,9 +28,9 @@ function buscar(no, fn) {
   return null;
 }
 
-async function montar({ falhar = false } = {}) {
+async function montar({ falhar = false, substituir = false, live = true } = {}) {
   const gravacoes = [];
-  const foto = { id: 'foto-1', url: 'https://exemplo.invalid/foto.webp', alt: 'Descrição antiga', position: 0, live: true };
+  const foto = { id: 'foto-1', url: 'https://exemplo.invalid/foto.webp', alt: 'Descrição antiga', position: 0, live };
   const sb = {
     from() {
       return {
@@ -65,13 +65,13 @@ async function montar({ falhar = false } = {}) {
   };
   const context = { window: { PN }, document: {}, navigator: { onLine: true }, Array, Object, String, Math, Promise, Error };
   vm.runInNewContext(source, context);
-  const raiz = PN.fotos({ grupo: 'banner', max: 1 });
+  const raiz = PN.fotos({ grupo: 'banner', max: 1, substituir });
   await raiz.carregar();
   const campo = buscar(raiz, n => n.tag === 'input' && n.props['aria-label'] === 'Descrição da foto 1');
-  const botao = buscar(raiz, n => n.tag === 'button' && n.props.text === 'Salvar descrição');
+  const botao = buscar(raiz, n => n.tag === 'button' && n.props.text === 'Salvar descrição');\n  const entrada = buscar(raiz, n => n.tag === 'input' && n.props.type === 'file');\n  const adicionar = buscar(raiz, n => n.tag === 'button' && (n.text === 'Trocar banner' || n.text === '＋ Adicionar banner'));
   assert.ok(campo, 'campo de descrição deve aparecer');
   assert.ok(botao, 'botão Salvar descrição deve aparecer');
-  return { campo, botao, gravacoes, falhar };
+  return { campo, botao, entrada, adicionar, gravacoes, foto, falhar };
 }
 
 test('foto: não grava automaticamente; só salva após tocar no botão', async () => {
@@ -93,4 +93,16 @@ test('foto: erro ao salvar é mostrado e não confirma sucesso', async () => {
   await r.botao.listeners.click();
   assert.equal(r.gravacoes.length, 1);
   assert.equal(r.botao.disabled, false);
+});
+
+test('banner: substitui somente a imagem e preserva se estava escondido', async () => {
+  const r = await montar({ substituir: true, live: false });
+  assert.ok(r.adicionar);
+  assert.equal(r.adicionar.disabled, false);
+  assert.equal(r.adicionar.text, 'Trocar banner');
+  r.entrada.files = [{ name: 'banner-novo.webp' }];
+  await r.entrada.listeners.change();
+  assert.deepEqual(r.gravacoes, [{ url: 'https://exemplo.invalid/nova.webp', alt: '' }]);
+  assert.equal(r.foto.live, false);
+  assert.equal(r.foto.url, 'https://exemplo.invalid/nova.webp');
 });
