@@ -100,7 +100,7 @@ test('banner: substitui somente a imagem e preserva se estava escondido', async 
   const r = await montar({ substituir: true, live: false });
   assert.ok(r.adicionar);
   assert.equal(r.adicionar.disabled, false);
-  assert.equal(r.adicionar.text, 'Trocar banner');
+  assert.equal(r.adicionar.textContent, 'Trocar banner');
   r.entrada.files = [{ name: 'banner-novo.webp' }];
   await r.entrada.listeners.change();
   assert.deepEqual(r.gravacoes, [{ url: 'https://exemplo.invalid/nova.webp', alt: '' }]);
