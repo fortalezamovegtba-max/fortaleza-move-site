@@ -10,8 +10,8 @@
   PN.fotos = function (o) {
     var ref = o.ref || "", lista = [];
     var grade = h("div", { class: "fotos-grade" }), msg = h("div", { class: "aviso" });
-    var entrada = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp", multiple: true, class: "oculto", "aria-label": "Escolher fotos" });
-    var btnAdd = h("button", { type: "button", class: "btn forte", text: "＋ Adicionar fotos" });
+    var entrada = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp", multiple: !o.substituir, class: "oculto", "aria-label": o.substituir ? "Escolher banner" : "Escolher fotos" });
+    var btnAdd = h("button", { type: "button", class: "btn forte", text: o.substituir ? "＋ Adicionar banner" : "＋ Adicionar fotos" });
     var raiz = h("div", { class: "fotos" },
       o.rotulo ? h("h3", { text: o.rotulo }) : null, o.dica ? h("p", { class: "dica", text: o.dica }) : null, grade,
       somenteLeitura() ? null : h("div", { class: "linha-botoes esq" }, btnAdd, entrada), msg);
@@ -52,8 +52,8 @@
           h("img", { src: f.url, alt: f.alt || "", loading: "lazy" }), f.live ? null : h("span", { class: "badge", text: "Escondida" }),
           alt, somenteLeitura() ? null : h("div", { class: "linha-botoes esq" }, salvarAlt), msgAlt, bs));
       });
-      btnAdd.disabled = lista.length >= (o.max || 12);
-      btnAdd.textContent = lista.length >= (o.max || 12) ? "Limite de fotos atingido" : "＋ Adicionar fotos";
+      btnAdd.disabled = !o.substituir && lista.length >= (o.max || 12);
+      btnAdd.textContent = o.substituir ? (lista.length ? "Trocar banner" : "＋ Adicionar banner") : (lista.length >= (o.max || 12) ? "Limite de fotos atingido" : "＋ Adicionar fotos");
     }
     async function mover(i, d, btn) {
       var j = i + d; if (j < 0 || j >= lista.length) return;
@@ -78,15 +78,28 @@
       if (!arq.length) return;
       if (!navigator.onLine) return PN.aviso(msg, "erro", "Sem internet. Nada foi enviado.");
       var vaga = (o.max || 12) - lista.length;
-      if (arq.length > vaga) { PN.aviso(msg, "erro", "Cabem só mais " + vaga + " foto(s) aqui. Escolha menos fotos."); return; }
+      if (!o.substituir && arq.length > vaga) { PN.aviso(msg, "erro", "Cabem só mais " + vaga + " foto(s) aqui. Escolha menos fotos."); return; }
+      if (o.substituir && arq.length > 1) arq = arq.slice(0, 1);
       btnAdd.disabled = true; var erros = [], feitas = 0;
       for (var i = 0; i < arq.length; i++) {
         PN.aviso(msg, "info", "Enviando foto " + (i + 1) + " de " + arq.length + "…");
+        var urlSubida = "";
         try {
-          var url = await PN.enviarFoto(arq[i], o.grupo, o.maxLado || 1600);
-          var pos = lista.length ? Math.max.apply(null, lista.map(function (x) { return x.position; })) + 1 : 0;
-          var novo = ok(await sb.from("site_fotos").insert({ site: C.site, grupo: o.grupo, ref: ref, url: url, alt: "", position: pos, live: true }).select().single());
-          lista.push(novo); feitas++;
+          urlSubida = await PN.enviarFoto(arq[i], o.grupo, o.maxLado || 1600);
+          if (o.substituir && lista.length) {
+            // Troca somente a URL da linha do banner; mantém o estado publicado/escondido.
+            var atual = lista.filter(function (x) { return x.live; })[0] || lista[0];
+            try {
+              ok(await sb.from("site_fotos").update({ url: urlSubida, alt: "" }).eq("id", atual.id));
+            } catch (e) {
+              throw new Error("A imagem nova foi enviada, mas não foi vinculada. O banner anterior foi mantido. " + PN.erroTxt(e, e && e.message));
+            }
+            atual.url = urlSubida; atual.alt = ""; feitas++;
+          } else {
+            var pos = lista.length ? Math.max.apply(null, lista.map(function (x) { return x.position; })) + 1 : 0;
+            var novo = ok(await sb.from("site_fotos").insert({ site: C.site, grupo: o.grupo, ref: ref, url: urlSubida, alt: "", position: pos, live: true }).select().single());
+            lista.push(novo); feitas++;
+          }
         } catch (e) { console.error(e); erros.push((arq[i].name || "foto") + ": " + PN.erroTxt(e, e && e.message)); }
       }
       desenhar();
