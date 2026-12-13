@@ -10,8 +10,8 @@
   PN.fotos = function (o) {
     var ref = o.ref || "", lista = [];
     var grade = h("div", { class: "fotos-grade" }), msg = h("div", { class: "aviso" });
-    var entrada = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp", multiple: true, class: "oculto", "aria-label": "Escolher fotos" });
-    var btnAdd = h("button", { type: "button", class: "btn forte", text: "＋ Adicionar fotos" });
+    var entrada = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp", multiple: !o.substituir, class: "oculto", "aria-label": o.substituir ? "Escolher banner" : "Escolher fotos" });
+    var btnAdd = h("button", { type: "button", class: "btn forte", text: o.substituir ? "＋ Adicionar banner" : "＋ Adicionar fotos" });
     var raiz = h("div", { class: "fotos" },
       o.rotulo ? h("h3", { text: o.rotulo }) : null, o.dica ? h("p", { class: "dica", text: o.dica }) : null, grade,
       somenteLeitura() ? null : h("div", { class: "linha-botoes esq" }, btnAdd, entrada), msg);
@@ -26,19 +26,34 @@
       if (!lista.length) grade.appendChild(h("p", { class: "vazio", text: "Nenhuma foto ainda." }));
       lista.forEach(function (f, i) {
         var alt = h("input", { type: "text", maxlength: "200", value: f.alt || "", placeholder: "Descreva a foto (ajuda quem usa leitor de tela)", "aria-label": "Descrição da foto " + (i + 1), disabled: somenteLeitura() });
-        alt.addEventListener("change", function () {
-          sb.from("site_fotos").update({ alt: alt.value.trim().slice(0, 200) }).eq("id", f.id).then(function (r) { if (r.error) PN.toast(PN.erroTxt(r.error), "erro"); else { f.alt = alt.value.trim(); PN.toast("Descrição salva."); } });
+        var msgAlt = h("div", { class: "aviso" });
+        var salvarAlt = h("button", { type: "button", class: "btn mini forte", text: "Salvar descrição", disabled: somenteLeitura() || alt.value.trim() === String(f.alt || "").trim() });
+        alt.addEventListener("input", function () {
+          salvarAlt.disabled = somenteLeitura() || alt.value.trim() === String(f.alt || "").trim();
+          PN.aviso(msgAlt, "", "");
         });
+        salvarAlt.addEventListener("click", PN.ocupado(salvarAlt, async function () {
+          var descricao = alt.value.trim().slice(0, 200);
+          try {
+            ok(await sb.from("site_fotos").update({ alt: descricao }).eq("id", f.id));
+            f.alt = descricao;
+            salvarAlt.disabled = true;
+            PN.aviso(msgAlt, "ok", "Descrição salva.");
+          } catch (e) {
+            PN.aviso(msgAlt, "erro", PN.erroTxt(e, "Não foi possível salvar a descrição."));
+          }
+        }));
         var bs = somenteLeitura() ? null : h("div", { class: "foto-botoes" },
           h("button", { type: "button", class: "btn mini", text: "←", "aria-label": "Mover para antes", disabled: i === 0, onclick: function (e) { mover(i, -1, e.currentTarget); } }),
           h("button", { type: "button", class: "btn mini", text: "→", "aria-label": "Mover para depois", disabled: i === lista.length - 1, onclick: function (e) { mover(i, 1, e.currentTarget); } }),
           h("button", { type: "button", class: "btn mini", text: f.live ? "Esconder" : "Mostrar", onclick: function (e) { alternar(f, e.currentTarget); } }),
           h("button", { type: "button", class: "btn mini perigo", text: "Remover", onclick: function (e) { remover(f, e.currentTarget); } }));
         grade.appendChild(h("div", { class: "foto" + (f.live ? "" : " escondida") },
-          h("img", { src: f.url, alt: f.alt || "", loading: "lazy" }), f.live ? null : h("span", { class: "badge", text: "Escondida" }), alt, bs));
+          h("img", { src: f.url, alt: f.alt || "", loading: "lazy" }), f.live ? null : h("span", { class: "badge", text: "Escondida" }),
+          alt, somenteLeitura() ? null : h("div", { class: "linha-botoes esq" }, salvarAlt), msgAlt, bs));
       });
-      btnAdd.disabled = lista.length >= (o.max || 12);
-      btnAdd.textContent = lista.length >= (o.max || 12) ? "Limite de fotos atingido" : "＋ Adicionar fotos";
+      btnAdd.disabled = !o.substituir && lista.length >= (o.max || 12);
+      btnAdd.textContent = o.substituir ? (lista.length ? "Trocar banner" : "＋ Adicionar banner") : (lista.length >= (o.max || 12) ? "Limite de fotos atingido" : "＋ Adicionar fotos");
     }
     async function mover(i, d, btn) {
       var j = i + d; if (j < 0 || j >= lista.length) return;
@@ -63,15 +78,28 @@
       if (!arq.length) return;
       if (!navigator.onLine) return PN.aviso(msg, "erro", "Sem internet. Nada foi enviado.");
       var vaga = (o.max || 12) - lista.length;
-      if (arq.length > vaga) { PN.aviso(msg, "erro", "Cabem só mais " + vaga + " foto(s) aqui. Escolha menos fotos."); return; }
+      if (!o.substituir && arq.length > vaga) { PN.aviso(msg, "erro", "Cabem só mais " + vaga + " foto(s) aqui. Escolha menos fotos."); return; }
+      if (o.substituir && arq.length > 1) arq = arq.slice(0, 1);
       btnAdd.disabled = true; var erros = [], feitas = 0;
       for (var i = 0; i < arq.length; i++) {
         PN.aviso(msg, "info", "Enviando foto " + (i + 1) + " de " + arq.length + "…");
+        var urlSubida = "";
         try {
-          var url = await PN.enviarFoto(arq[i], o.grupo, o.maxLado || 1600);
-          var pos = lista.length ? Math.max.apply(null, lista.map(function (x) { return x.position; })) + 1 : 0;
-          var novo = ok(await sb.from("site_fotos").insert({ site: C.site, grupo: o.grupo, ref: ref, url: url, alt: "", position: pos, live: true }).select().single());
-          lista.push(novo); feitas++;
+          urlSubida = await PN.enviarFoto(arq[i], o.grupo, o.maxLado || 1600);
+          if (o.substituir && lista.length) {
+            // Troca somente a URL da linha do banner; mantém o estado publicado/escondido.
+            var atual = lista.filter(function (x) { return x.live; })[0] || lista[0];
+            try {
+              ok(await sb.from("site_fotos").update({ url: urlSubida, alt: "" }).eq("id", atual.id));
+            } catch (e) {
+              throw new Error("A imagem nova foi enviada, mas não foi vinculada. O banner anterior foi mantido; a imagem nova pode ficar sem uso no armazenamento. " + PN.erroTxt(e, e && e.message));
+            }
+            atual.url = urlSubida; atual.alt = ""; feitas++;
+          } else {
+            var pos = lista.length ? Math.max.apply(null, lista.map(function (x) { return x.position; })) + 1 : 0;
+            var novo = ok(await sb.from("site_fotos").insert({ site: C.site, grupo: o.grupo, ref: ref, url: urlSubida, alt: "", position: pos, live: true }).select().single());
+            lista.push(novo); feitas++;
+          }
         } catch (e) { console.error(e); erros.push((arq[i].name || "foto") + ": " + PN.erroTxt(e, e && e.message)); }
       }
       desenhar();
@@ -134,7 +162,7 @@
     el.appendChild(h("p", { class: "dica", text: "Toda foto é reduzida e refeita no envio (some a localização e os dados do aparelho). Aceita JPG, PNG e WEBP." }));
     el.appendChild(nota());
     for (var i = 0; i < C.fotos.length; i++) {
-      var g = C.fotos[i], comp = PN.fotos({ grupo: g.grupo, max: g.max, rotulo: g.rotulo, dica: g.dica, maxLado: g.maxLado });
+      var g = C.fotos[i], comp = PN.fotos({ grupo: g.grupo, max: g.max, substituir: g.substituir, rotulo: g.rotulo, dica: g.dica, maxLado: g.maxLado });
       var caixa = h("section", { class: "grupo caixa" }, comp); el.appendChild(caixa); await comp.carregar();
     }
   } });
