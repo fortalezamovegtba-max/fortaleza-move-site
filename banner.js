@@ -13,7 +13,7 @@
 
   async function carregar() {
     try {
-      var r = await sb.from("site_fotos").select("url,alt,position")
+      var r = await sb.from("site_fotos").select("url,alt,legenda,position")
         .eq("site", "move").eq("grupo", "banner").eq("live", true)
         .order("position").limit(1);
       if (r.error) throw r.error;
@@ -25,6 +25,8 @@
         return;
       }
       img.alt = String(f.alt || "Banner da Fortaleza Move").slice(0, 200);
+      var legenda = document.getElementById("banner-legenda");
+      if (legenda) { legenda.textContent = f.legenda || ""; legenda.hidden = !f.legenda; }
       img.onerror = function () { area.hidden = true; };
       img.src = url;
       area.hidden = false;
