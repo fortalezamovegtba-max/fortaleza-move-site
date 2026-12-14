@@ -286,3 +286,4 @@ footer.rodape [data-email]{overflow-wrap:anywhere}
 .banner-site .wrap{display:flex;justify-content:center}
 .banner-site img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;border-radius:18px}
 @media(max-width:700px){.banner-site{padding:8px 0 20px}.banner-site img{max-height:260px;border-radius:12px}}
+\n\n/* Legendas públicas das fotos, independentes do texto acessível alt. */\n.galeria-foto { margin: 0; min-width: 0; }\n.galeria-foto img { width: 100%; height: 220px; object-fit: cover; border-radius: 14px; background: #dfe5f2; box-shadow: 0 6px 18px rgba(6,26,74,.12); }\n.foto-legenda, .banner-legenda { color: var(--muted); font-size: .88rem; line-height: 1.45; text-align: center; padding: 8px 10px; overflow-wrap: anywhere; }\n.banner-legenda { max-width: 1080px; margin: 0 auto; }\n
