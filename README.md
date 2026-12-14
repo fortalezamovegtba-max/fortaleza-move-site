@@ -39,6 +39,7 @@ O responsável informou que cadastrou o segredo Turnstile e enviou um formulári
 - PR #15: implementação Turnstile Move; testes de segurança aprovados e workflow aprovado.
 - PR #16: integração de conteúdo publicado, banner e Turnstile; verificações e Gitleaks aprovados.
 - PR #18: privilégio mínimo nas tabelas do site; migração registrada no Supabase.
+- PR #21: carregamento antecipado do Cloudflare Turnstile; mesclada em 14/12/2026. Os workflows pós-merge de segurança e testes específicos do Turnstile concluíram SUCCESS.
 - Consulte [PENDENCIAS.md](PENDENCIAS.md) para evidências, itens pendentes e estado da auditoria.
 - Consulte [CHANGELOG.md](CHANGELOG.md) para as principais alterações concluídas.
 

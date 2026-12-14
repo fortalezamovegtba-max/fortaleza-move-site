@@ -19,6 +19,7 @@
 - PR #15 mesclada; os dois workflows consultados terminaram SUCCESS, e os testes de segurança registraram 13 aprovados.
 - PR #16 mesclada; verificações, 24 testes automatizados e Gitleaks passaram (2/2 jobs).
 - PR #18 mesclada; migração de privilégio mínimo registrada no Supabase.
+- PR #21: otimização do carregamento do Turnstile mesclada em 14/12/2026; os workflows pós-merge de segurança e Turnstile concluíram SUCCESS.
 - Não há pull requests abertas no repositório Move no momento da auditoria.
 
 ## Pendências e decisões
@@ -47,11 +48,11 @@ A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do r
 - PR #15: proteção Turnstile Move; mesclada.
 - PR #16: integração de conteúdo publicado, banner e Turnstile; mesclada.
 - PR #18: privilégios mínimos nas tabelas de conteúdo; mesclada.
-- PR #21: otimização do carregamento do Turnstile; aberta, aguardando verificações e revisão.
+- PR #21: otimização do carregamento do Turnstile; mesclada em 14/12/2026 (commit `a0c404359b91556d2bf096ac263ad155fd20daa3`). Os workflows `Turnstile Move - testes de segurança` (run 49287718963) e `Verificacoes de seguranca do site` (run 49287718904) concluíram SUCCESS.
 
 ## Limites desta auditoria
 
-- Nenhuma alteração de banco, tabela, policy, grant, Storage, segredo, DNS ou publicação foi executada.
+- Nesta atualização documental, não houve alteração de banco, tabela, policy, grant, Storage, segredo ou DNS. A publicação pelo provedor e o carregamento real no navegador ainda não foram confirmados.
 - O teste manual do formulário foi informado pelo responsável; a auditoria confirmou que a Edge Function está ACTIVE, mas não repetiu um envio real para evitar criar registros adicionais.
 - Não foram executados testes de login/MFA, restauração do Storage ou auditoria externa dos cabeçalhos HTTP.
 
