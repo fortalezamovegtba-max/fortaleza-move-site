@@ -18,7 +18,7 @@
 - O formulário não faz INSERT direto do navegador em `site_leads`.
 - RLS ativo nas tabelas do site. A leitura pública de fotos e itens exige `live = true`; posts exigem `publicado = true`.
 - A migração de privilégio mínimo removeu privilégios amplos de `anon` e `authenticated` nas tabelas de conteúdo. As permissões de escrita permanecem sob RLS.
-- A migration compartilhada `20261214120000_admin_roles_least_privilege` foi aplicada: dono/editor podem ler contatos; somente dono exclui contatos, conteúdo e arquivos do Storage.
+- A migration compartilhada `20261214150441_admin_roles_least_privilege` foi aplicada: dono/editor podem ler contatos; somente dono exclui contatos, conteúdo e arquivos do Storage.
 - `site_leads` não concede acesso direto a `anon`; leitura e atualização da coluna `lida` exigem dono/editor, e exclusão exige dono. A Edge Function usa `service_role`.
 - O bucket `site-fotos` é público, limitado a 5 MiB e JPEG/PNG/WebP. Envio/alteração exigem editor/dono; exclusão exige dono e pasta `digital/` ou `move/`.
 - Conteúdo escondido não é exibido no site público.
@@ -59,7 +59,7 @@ A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do r
 
 ## Limites desta auditoria
 
-- Foi aplicada somente a migration RLS `20261214120000_admin_roles_least_privilege`; nenhum dado, perfil, Storage, segredo, DNS ou configuração de autenticação foi alterado.
+- Foi aplicada somente a migration RLS `20261214150441_admin_roles_least_privilege`; nenhum dado, perfil, Storage, segredo, DNS ou configuração de autenticação foi alterado.
 - O teste manual do formulário foi informado pelo responsável; a auditoria confirmou que a Edge Function está ACTIVE, mas não repetiu um envio real para evitar criar registros adicionais.
 - Não foram executados testes reais com contas editor/leitor (não existem perfis desses níveis em produção), login/MFA com TOTP real, restauração do Storage ou auditoria externa dos cabeçalhos HTTP.
 
@@ -77,7 +77,7 @@ A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do r
 Esta seção prevalece sobre notas históricas anteriores quando houver divergência.
 
 ### Atualizações confirmadas
-- Matriz de permissões dono/editor/leitor aplicada no painel e no Supabase compartilhado. Move PR #32 mesclada; FDS PR #41 mesclada. Migration `20261214120000_admin_roles_least_privilege` aplicada e verificada no banco.
+- Matriz de permissões dono/editor/leitor aplicada no painel e no Supabase compartilhado. Move PR #32 mesclada; FDS PR #41 mesclada. Migration `20261214150441_admin_roles_least_privilege` aplicada e verificada no banco.
 - Registro final da documentação do acesso administrativo: PR #30 mesclada; commit `5deccef3382d2824843d70ffbe1b2e6c7dc5095f`. Testes da documentação aprovados.
 - Auditoria de acesso administrativo: PR #29 mesclada; falhas/níveis MFA inválidos agora bloqueiam a entrada no painel. Testes automatizados passaram. Detalhes e pendências em `docs/estado-acesso-administrativo.md`.
 - PR #24: correção do reposicionamento da seção Contato/iframe Turnstile mesclada. Teste específico e verificações gerais de segurança passaram.
