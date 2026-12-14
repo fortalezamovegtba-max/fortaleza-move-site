@@ -54,3 +54,12 @@ A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do r
 - Nenhuma alteração de banco, tabela, policy, grant, Storage, segredo, DNS ou publicação foi executada.
 - O teste manual do formulário foi informado pelo responsável; a auditoria confirmou que a Edge Function está ACTIVE, mas não repetiu um envio real para evitar criar registros adicionais.
 - Não foram executados testes de login/MFA, restauração do Storage ou auditoria externa dos cabeçalhos HTTP.
+
+
+## Legendas visíveis das fotos — implementação em revisão
+
+- Foi preparada uma coluna `legenda` separada de `alt`, com limite de 300 caracteres.
+- O painel terá campos independentes para descrição acessível e legenda visível, salvos pelo botão **Salvar textos**.
+- A legenda será exibida junto da foto nas áreas públicas de galeria/portfólio e no banner quando preenchida.
+- A migração SQL está versionada no repositório Fortaleza Move porque os dois sites usam o mesmo projeto Supabase. Ela ainda **não foi aplicada** no banco de produção.
+- A alteração está em branch/PR para revisão. Não houve publicação nem alteração de dados existentes.
