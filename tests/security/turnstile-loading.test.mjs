@@ -9,11 +9,11 @@ const api = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
 
 test('Turnstile é carregado sob demanda fora da prévia isolada', () => {
   assert.ok(head, 'head do documento não encontrado');
-  assert.match(head, /<link\\s+rel="preconnect"\\s+href="https:\\/\\/challenges\\.cloudflare\\.com"\\s+crossorigin>/i);
-  assert.match(head, /<link\\s+rel="dns-prefetch"\\s+href="\\/\\/challenges\\.cloudflare\\.com">/i);
+  assert.ok(head.includes('<link rel="preconnect" href="https://challenges.cloudflare.com" crossorigin>'));
+  assert.ok(head.includes('<link rel="dns-prefetch" href="//challenges.cloudflare.com">'));
   assert.ok(head.includes('src="turnstile-loader.js"'));
   assert.ok(loader.includes("painel-preview"));
-  assert.ok(loader.includes("script.src = \"https://challenges.cloudflare.com/turnstile/v0/api.js\""));
+  assert.ok(loader.includes('script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js"'));
 });
 test('scripts locais mantêm a ordem de dependência e defer dentro do head', () => {
   const nomes = ["supabase.js","config.js","site.js","banner.js"];
