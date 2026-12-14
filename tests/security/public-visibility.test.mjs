@@ -20,5 +20,5 @@ test('publicações continuam limitadas às publicadas', () => {
 });
 
 test('cache de conteúdo é invalidado após correção de visibilidade', () => {
-  assert.match(source, /CHAVE_CACHE = "fm-dados-v3"/);
+  assert.match(source, /CHAVE_CACHE = "fm-dados-v4"/);
 });
