@@ -62,3 +62,26 @@ A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do r
 - A legenda é exibida na galeria, nas fotos dos aplicativos e no banner quando preenchida.
 - A coluna `public.site_fotos.legenda` está criada no Supabase, com limite de 300 caracteres.
 - A migração `20261214070000_add_site_fotos_legenda` está registrada no projeto compartilhado.
+
+
+## Consolidação da auditoria — 14/12/2026
+
+Esta seção prevalece sobre notas históricas anteriores quando houver divergência.
+
+### Atualizações confirmadas
+- PR #24: correção do reposicionamento da seção Contato/iframe Turnstile mesclada. Teste específico e verificações gerais de segurança passaram.
+- PR #25: documentação de cabeçalhos e Turnstile atualizada e mesclada.
+- PR #15: Turnstile do formulário Move; PR #16: integração de conteúdo, banner e proteção; PR #18: privilégio mínimo; PR #20: botão Salvar textos; PR #21: carregamento antecipado do Turnstile. Todas mescladas.
+- O responsável informou teste do formulário Move com segredo Turnstile configurado; a auditoria não repetiu o envio para evitar criar registros adicionais.
+
+### Pendências reais
+1. Teste funcional de login/MFA no painel: conta sem fator, conta com TOTP, recuperação e troca de aparelho. Definir política e recuperação antes de exigir MFA.
+2. Testar restauração do Storage: o backup do painel contém metadados e URLs, não os bytes das imagens.
+3. Planejar migração da chave pública Supabase legada para publishable, coordenada com FDS e demais clientes do projeto compartilhado.
+4. Fazer validação manual final do Turnstile no site publicado, incluindo carregar o formulário, completar o desafio e enviar um teste controlado.
+5. Revisar a validade dos certificados TLS antes das datas de vencimento já registradas no documento.
+
+### Decisões e limites
+- A zona Cloudflare permanece Somente DNS. Proxy, alteração de DNS e mudanças na VPS não fazem parte desta auditoria nem são pendências.
+- CSP e Referrer-Policy em meta tags foram testadas. Cabeçalhos HTTP que o GitHub Pages não permite configurar continuam registrados como limitação técnica, não como tarefa para ativar proxy.
+- A proteção contra senhas comprometidas do Supabase Auth permanece adiada por decisão do responsável.
