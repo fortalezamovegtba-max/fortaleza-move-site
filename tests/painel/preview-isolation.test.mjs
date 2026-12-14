@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import vm from "node:vm";
 
 const gestao = readFileSync("painel/abas-gestao.js", "utf8");
 const site = readFileSync("site.js", "utf8");
@@ -32,4 +33,10 @@ test("prévia não executa Turnstile nem envio do formulário", () => {
   assert.match(site, /campo\.disabled = true/);
   assert.match(banner, /painel-preview/);
   assert.match(turnstile, /painel-preview/);
+});
+
+
+test("banner público tem sintaxe válida e ignora consultas durante a prévia", () => {
+  assert.doesNotThrow(() => new vm.Script(banner), "banner.js precisa ser JavaScript válido");
+  assert.match(banner, /\(function \(\) \{[\s\S]*painel-preview[\s\S]*return;/);
 });
