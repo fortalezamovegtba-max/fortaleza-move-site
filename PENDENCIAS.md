@@ -116,4 +116,4 @@ Esta seção prevalece sobre notas históricas anteriores quando houver divergê
 - Migration compartilhada `20261214152112_site_perfis_lock_last_owner_and_least_privilege` aplicada; privilégios excedentes removidos e proteção do último dono serializada por bloqueio transacional.
 - Edge Function `admin-perfis` versão 4 ativa com JWT obrigatório, verificação de dono por site, MFA AAL2 quando houver TOTP e alterações submetidas às policies RLS.
 - Painel Move recebeu gerenciamento de perfis: convite de editor/leitor, alteração de nível e revogação sem apagar a conta Auth.
-- Pendente: CI, revisão e merge da PR; teste real de convite/e-mail/login com destinatários autorizados. Nenhuma conta real foi criada ou alterada.
+- Concluído: Move PR #36 mesclada (`c4c392133859d6034cd93c1465c2e8e44c4ab9e9`), CI aprovada e painel atualizado confirmado no site público. Pendente apenas teste real de convite/e-mail/login com destinatários autorizados. Nenhuma conta real foi criada ou alterada.
