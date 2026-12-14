@@ -110,3 +110,10 @@ Esta seção prevalece sobre notas históricas anteriores quando houver divergê
 
 - Move PR #34 mesclada com commit `e691d897cab6dbb6280d3750a4a68b41ad39dd63`.
 - Testes de documentação, segurança e Gitleaks concluíram SUCCESS.
+
+
+### Administração de perfis — atualização 14/12/2026
+- Migration compartilhada `20261214152112_site_perfis_lock_last_owner_and_least_privilege` aplicada; privilégios excedentes removidos e proteção do último dono serializada por bloqueio transacional.
+- Edge Function `admin-perfis` versão 3 ativa com JWT obrigatório, verificação de dono por site, MFA AAL2 quando houver TOTP e alterações submetidas às policies RLS.
+- Painel Move recebeu gerenciamento de perfis: convite de editor/leitor, alteração de nível e revogação sem apagar a conta Auth.
+- Pendente: CI, revisão e merge da PR; teste real de convite/e-mail/login com destinatários autorizados. Nenhuma conta real foi criada ou alterada.
