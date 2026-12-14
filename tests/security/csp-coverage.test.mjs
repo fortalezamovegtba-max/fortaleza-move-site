@@ -33,7 +33,7 @@ test("todas as páginas HTML com head possuem CSP", async () => {
 
 test("CSP da página principal mantém o Cloudflare Turnstile funcional", async () => {
   const home = await readFile("index.html", "utf8");
-  const match = home.match(/<meta\s+http-equiv=["']Content-Security-Policy["']\s+content=["']([^"']+)["']/i);
+  const match = home.match(/<meta\s+http-equiv=["']Content-Security-Policy["']\s+content="([^"]+)"/i);
   assert.ok(match, "CSP ausente na página principal");
   const policy = match[1];
   assert.match(policy, /script-src[^;]*https:\/\/challenges\.cloudflare\.com/i);
