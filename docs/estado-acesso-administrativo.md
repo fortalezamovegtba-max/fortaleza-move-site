@@ -128,6 +128,6 @@ Detalhes importantes:
 
 - Migration aplicada e confirmada no histórico do projeto compartilhado.
 - Edge Function implantada e ativa na versão 4.
-- CI, revisão e merge da alteração do site ainda pendentes.
+- Move PR #36 foi mesclada no commit `c4c392133859d6034cd93c1465c2e8e44c4ab9e9`; a CI de administração e segurança passou, e o arquivo do painel atualizado foi confirmado no site público.
 - Convite, entrega de e-mail e login real de editor/leitor ainda não foram testados; nenhuma conta real foi criada ou alterada.
 - MFA obrigatório para todas as contas e recuperação continuam pendentes.
