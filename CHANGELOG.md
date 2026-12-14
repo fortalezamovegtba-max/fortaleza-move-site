@@ -8,3 +8,5 @@
 - Registrados os testes aprovados das PRs #15 e #16.
 - Registradas como pendentes a legenda visual das fotos, proteção contra senhas vazadas, política de MFA, cabeçalhos HTTP, backup do Storage e migração coordenada da chave pública.
 - Nenhuma alteração de produção foi realizada durante esta atualização documental.
+
+- Incluída CSP na página legada `admin.html`; adicionados testes automatizados para cobertura CSP e compatibilidade do Turnstile. Cabeçalhos HTTP de resposta aguardam ativação da zona Cloudflare.
