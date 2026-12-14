@@ -20,13 +20,24 @@ test("todas as páginas HTML com head possuem CSP", async () => {
   const checked = [];
   for (const file of files) {
     const source = await readFile(file, "utf8");
-    if (!/<head\\b/i.test(source)) continue;
+    if (!/<head\b/i.test(source)) continue;
     checked.push(file);
     assert.match(
       source,
-      /<meta\\s+http-equiv=["']Content-Security-Policy["']/i,
-      `CSP ausente em ${file}`
+      /<meta\s+http-equiv=["']Content-Security-Policy["']/i,
+      \`CSP ausente em \${file}\`
     );
   }
   assert.ok(checked.length > 0, "nenhuma página HTML foi verificada");
+});
+
+test("CSP da página principal mantém o Cloudflare Turnstile funcional", async () => {
+  const home = await readFile("index.html", "utf8");
+  const match = home.match(/<meta\s+http-equiv=["']Content-Security-Policy["']\s+content=["']([^"']+)["']/i);
+  assert.ok(match, "CSP ausente na página principal");
+  const policy = match[1];
+  assert.match(policy, /script-src[^;]*https:\/\/challenges\.cloudflare\.com/i);
+  assert.match(policy, /connect-src[^;]*https:\/\/challenges\.cloudflare\.com/i);
+  assert.match(policy, /frame-src[^;]*https:\/\/challenges\.cloudflare\.com/i);
+  assert.match(policy, /https:\/\/xefeimjmvofeujcqlnuv\.supabase\.co/i);
 });
