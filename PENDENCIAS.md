@@ -127,3 +127,13 @@ Esta seção prevalece sobre notas históricas anteriores quando houver divergê
 - Testes da PR: painel/MFA, Gitleaks/verificações gerais e Turnstile concluídos com sucesso (runs `49366391421`, `49366392027`, `49366392069`).
 - Publicação: PR #43 mesclada, commit `4e9637279a427b02399b09f38a4580ef65720b1c`. O teste visual final do banner no Chrome ainda depende do responsável.
 - Nenhuma linha do banco, imagem, configuração de autenticação, DNS ou Cloudflare foi alterada.
+
+
+## Regra permanente de auditoria: somente recursos gratuitos
+
+- As auditorias, correções e recomendações devem priorizar exclusivamente recursos disponíveis sem custo adicional nos planos e serviços já utilizados.
+- Não propor como pendência, requisito, recomendação de implementação ou critério de aprovação qualquer recurso que exija upgrade de plano, assinatura, licença paga, contratação adicional ou cobrança por uso.
+- Quando uma ferramenta ou plataforma oferecer determinado controle apenas em plano pago, registrar como **fora do escopo por custo**, não como vulnerabilidade pendente, falha de segurança ou bloqueio para concluir a auditoria.
+- Antes de recomendar uma configuração, integração ou ferramenta, verificar se ela está disponível gratuitamente no plano atual. Se houver dúvida sobre cobrança, não ativar nem contratar: apresentar a limitação e aguardar decisão explícita.
+- Não criar custos, habilitar avaliações pagas, migrar para planos superiores ou consumir serviços tarifados sem autorização expressa do responsável.
+- Esta regra vale para os dois sites e deve ser aplicada também nas próximas auditorias dos demais projetos.
