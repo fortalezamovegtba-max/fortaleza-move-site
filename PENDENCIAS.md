@@ -117,3 +117,13 @@ Esta seção prevalece sobre notas históricas anteriores quando houver divergê
 - Edge Function `admin-perfis` versão 4 ativa com JWT obrigatório, verificação de dono por site, MFA AAL2 quando houver TOTP e alterações submetidas às policies RLS.
 - Painel Move recebeu gerenciamento de perfis: convite de editor/leitor, alteração de nível e revogação sem apagar a conta Auth.
 - Concluído: Move PR #36 mesclada (`c4c392133859d6034cd93c1465c2e8e44c4ab9e9`), CI aprovada e painel atualizado confirmado no site público. A integração de perfis foi aprovada no Auth local; convites foram capturados pelo Mailpit. A entrega SMTP em produção permanece sem teste; nenhuma conta real foi criada ou alterada.
+
+
+## Correção do banner principal — 14/12/2026
+
+- Diagnóstico somente de leitura no Supabase: existe um registro em `public.site_fotos` com `site = 'move'`, `grupo = 'banner'`, `live = true` e posição 0. O registro não foi alterado e o arquivo não foi reenviado.
+- Causa identificada: `banner.js` continha um `return` no escopo global, antes da função autoexecutável. Isso é erro de sintaxe JavaScript e interrompia o carregador do banner.
+- Correção mesclada na PR #43: mover a checagem de `painel-preview=1` para dentro da função; manter consulta pública filtrada por site/grupo/publicado; manter validação de URL; atualizar service worker para `fm-v24`; incluir teste de regressão e verificações de sintaxe do site.
+- Testes da PR: painel/MFA, Gitleaks/verificações gerais e Turnstile concluídos com sucesso (runs `49366391421`, `49366392027`, `49366392069`).
+- Publicação: PR #43 mesclada, commit `4e9637279a427b02399b09f38a4580ef65720b1c`. O teste visual final do banner no Chrome ainda depende do responsável.
+- Nenhuma linha do banco, imagem, configuração de autenticação, DNS ou Cloudflare foi alterada.
