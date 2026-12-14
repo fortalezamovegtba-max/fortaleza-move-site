@@ -1,0 +1,24 @@
+name: Testes de seguranca MFA
+
+on:
+  push:
+    branches:
+      - security/fix-mfa-pending-factor-cleanup
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verificar sintaxe JavaScript
+        run: find . -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Testar limpeza de MFA com autenticacao simulada
+        run: node --test tests/painel/mfa-pending-cleanup.test.mjs
+      - name: Verificar espacos e conflitos
+        run: git diff --check
