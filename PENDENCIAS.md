@@ -25,7 +25,7 @@
 
 1. **MFA obrigatório:** a função `private.site_2fa_ok()` aceita contas sem fator verificado. Definir política para dono/administradores e recuperação antes de alterar.
 2. **Legenda visível nas fotos:** se o texto digitado deve aparecer junto da imagem, falta campo próprio e renderização pública. O botão atual salva somente o atributo acessível `alt`.
-3. **Cabeçalhos HTTP:** conferir CSP e demais cabeçalhos realmente entregues pelo domínio. A leitura do HTML e do banco não comprova os cabeçalhos da resposta.
+3. **Cabeçalhos HTTP (verificação externa em 14/12/2026):** os dois sites enviam HSTS (`max-age=31556952`), mas não enviam CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy nem Permissions-Policy. A análise passiva não detectou conteúdo misturado. Antes de configurar CSP, mapear todos os destinos usados pelo site (Supabase, fontes e integrações); na Move, permitir corretamente o Cloudflare Turnstile. Não aplicar a política genérica sugerida pela ferramenta sem validar os fluxos. TLS 1.3 válido; HTTP redireciona com 301 para HTTPS. Certificado Move vence em 10/02/2027 (58 dias restantes na data da verificação); certificado FDS vence em 27/01/2027 (44 dias). HSTS preload não habilitado; avaliar todos os subdomínios antes de ampliar HSTS.
 4. **Backup do Storage:** o backup do painel guarda dados e URLs, mas não os bytes das imagens. Definir retenção e teste de restauração dos objetos.
 5. **Chave pública Supabase:** o site ainda usa chave pública legada `anon`. Planejar migração para `sb_publishable_` junto com FDS e outros clientes do mesmo projeto. A chave pública não é segredo.
 6. **DNS e domínio:** não foram alterados nem auditados nesta rodada; manter como etapa separada.
