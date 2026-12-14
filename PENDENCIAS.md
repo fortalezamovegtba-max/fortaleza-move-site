@@ -98,3 +98,9 @@ Esta seção prevalece sobre notas históricas anteriores quando houver divergê
 - A zona Cloudflare permanece Somente DNS. Proxy, alteração de DNS e mudanças na VPS não fazem parte desta auditoria nem são pendências.
 - CSP e Referrer-Policy em meta tags foram testadas. Cabeçalhos HTTP que o GitHub Pages não permite configurar continuam registrados como limitação técnica, não como tarefa para ativar proxy.
 - A proteção contra senhas comprometidas do Supabase Auth permanece adiada por decisão do responsável.
+
+
+## Registro de mesclagem da documentação — 14/12/2026
+
+- Move PR #33 (documentação da matriz de papéis) mesclada com commit `050306a3ef1f9b295e87b1036b83069a0fc74c96`.
+- Testes de documentação, segurança e Gitleaks concluíram SUCCESS.
