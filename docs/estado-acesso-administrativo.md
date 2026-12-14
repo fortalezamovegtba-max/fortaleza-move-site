@@ -52,3 +52,10 @@ Todos os testes de sintaxe, painel/MFA, segurança e Gitleaks executados nas PRs
 - Verificar no projeto Supabase a duração de sessão, os limites de tentativas do Auth e a política de expiração.
 - Considerar restringir também a leitura do próprio registro em `site_perfis` ao nível MFA exigido, como defesa adicional. A regra atual não permite, por si só, acessar dados administrativos.
 - Nenhuma alteração foi feita no banco, nos usuários, nos fatores MFA, nas chaves ou nas configurações do Supabase durante esta etapa.
+
+
+## Registro da documentação
+
+- Correção funcional registrada: Move PR #29, merge commit `7d664d79efa8b8f4903276224ca80224847531fa`.
+- Documentação desta etapa: Move PR #30, merge commit `5deccef3382d2824843d70ffbe1b2e6c7dc5095f`.
+- Testes e verificações da PR documental concluídos com sucesso.
