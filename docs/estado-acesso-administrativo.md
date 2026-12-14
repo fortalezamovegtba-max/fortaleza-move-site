@@ -129,5 +129,56 @@ Detalhes importantes:
 - Migration aplicada e confirmada no histórico do projeto compartilhado.
 - Edge Function implantada e ativa na versão 4.
 - Move PR #36 foi mesclada no commit `c4c392133859d6034cd93c1465c2e8e44c4ab9e9`; a CI de administração e segurança passou, e o arquivo do painel atualizado foi confirmado no site público.
-- Convite, entrega de e-mail e login real de editor/leitor ainda não foram testados; nenhuma conta real foi criada ou alterada.
-- MFA obrigatório para todas as contas e recuperação continuam pendentes.
+- Login de dono/editor/leitor, convite local, vínculo de conta Auth existente, alteração e revogação foram testados com sucesso no Supabase local descartável. Os e-mails ficaram no Mailpit; nenhum e-mail foi enviado externamente e nenhuma conta de produção foi criada ou alterada.
+- O TOTP foi inscrito, desafiado e verificado no Auth local; AAL1 foi bloqueado e AAL2 autorizado. MFA obrigatório para todas as contas, recuperação e entrega SMTP de produção continuam pendentes.
+
+## Validação complementar sem custo — 14/12/2026
+
+A primeira proposta de teste com ramificação hospedada foi descartada por gerar custo. Nenhuma ramificação paga foi criada. A validação foi concluída depois com Supabase local descartável no GitHub Actions, sem custo de ramificação e sem conexão ao banco de produção.
+
+Verificações gratuitas confirmadas:
+- Os workflows de administração de perfis e segurança do GitHub Actions terminaram com resultado SUCCESS nos commits de implementação dos dois sites.
+- Os testes existentes de papéis simulam as funções de permissão e verificam restrições da interface para dono, editor e leitor.
+- Os testes existentes de MFA simulam respostas de autenticação, incluindo falha na consulta e exigência de segundo fator.
+- A inspeção de código confirma que a Edge Function exige JWT, valida o dono do site, verifica fatores TOTP e impede ações sobre a própria conta.
+
+Limites desta validação:
+- Os testes de interface executam a lógica JavaScript em ambiente isolado, sem navegador real. Separadamente, os testes de integração usaram logins reais no Auth local e JWTs distintos para validar RLS no PostgREST local.
+- O workflow de integração executa o ciclo completo no Supabase local: login, RLS, convite, vínculo de conta existente, alteração de papel e revogação.
+- Foram criadas contas, perfis e fatores TOTP fictícios somente no Supabase local descartável. Nenhum usuário, perfil ou fator MFA foi criado em produção.
+- Foi gerado e validado código TOTP real no Auth local; a função bloqueou AAL1 e aceitou AAL2. O teste não alterou fatores MFA de contas de produção.
+
+Validações de integração concluídas:
+1. Login local com dono, editor e leitor.
+2. Permissões RLS por papel e isolamento entre digital e move.
+3. Convite local, vínculo de conta Auth já existente, alteração de papel e revogação sem apagar a conta Auth.
+4. TOTP real no Auth local, com bloqueio AAL1 e liberação AAL2.
+5. Bloqueio no banco contra rebaixamento e exclusão do último dono.
+
+Limitações restantes:
+- A fixture é uma estrutura-base sintética com as tabelas e políticas relevantes; não é cópia integral do esquema de produção. A equivalência completa do schema ainda precisa de revisão específica.
+- As regras da interface foram testadas por execução isolada do JavaScript, não por navegação em navegador real.
+- A entrega de e-mail por SMTP de produção não foi testada; os convites foram capturados somente pelo Mailpit local.
+- O bloqueio do último dono foi testado para rebaixamento e exclusão sequenciais; não foi feito teste de estresse concorrente.
+- Nenhuma alteração foi feita nas contas, perfis, fatores MFA, dados ou configurações do Supabase de produção nesta validação.
+
+## Automação de testes isolados no GitHub Actions
+
+Foi preparada uma rotina de integração gratuita, executada em cada Pull Request relevante:
+- Sobe uma instância local e descartável do Supabase dentro do executor do GitHub Actions.
+- Usa banco, Auth e Edge Function locais, com contas fictícias e senhas exclusivas de teste.
+- Direciona convites para o serviço local de captura de e-mails (Mailpit), sem SMTP de produção.
+- Aplica as migrações administrativas reais sobre uma estrutura-base sintética de teste.
+- Executa testes de login, RLS, isolamento entre os sites, convite, conta compartilhada, alteração de papel, revogação e MFA TOTP.
+- Executa também os testes automatizados das regras da interface.
+
+A estrutura-base de teste é uma fixture sintética, não uma cópia de dados nem um dump completo do banco de produção. Por isso, os resultados comprovam o comportamento do código e das políticas reproduzidas no ambiente local; não substituem uma futura conferência de equivalência integral do esquema de produção.
+
+Resultado da execução de integração — SUCCESS:
+- GitHub Actions run: `49337511472`, commit testado `ec3d6ec3c8ff2ed87e643f5475d83f2e2f440ee9`.
+- Login/Auth, RLS, isolamento por site, convites, conta compartilhada, alteração, revogação, proteção do último dono e MFA TOTP: todos aprovados no Supabase local.
+- Testes de interface: aprovados nos dois repositórios.
+- A execução detectou e corrigiu um erro na leitura do nível AAL2: a Edge Function agora lê a claim AAL do JWT somente depois de validar a sessão com `auth.getUser`. A sessão AAL1 foi bloqueada e a AAL2 autorizada.
+- O workflow encerrou os containers locais e descartou todos os dados fictícios com sucesso.
+
+A correção da Edge Function está validada na PR, mas ainda precisa ser mesclada e implantada no Supabase de produção. Até essa implantação, a versão hospedada permanece na versão 4.

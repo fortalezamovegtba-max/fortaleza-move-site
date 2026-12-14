@@ -87,8 +87,8 @@ Esta seção prevalece sobre notas históricas anteriores quando houver divergê
 - O responsável informou teste do formulário Move com segredo Turnstile configurado; a auditoria não repetiu o envio para evitar criar registros adicionais.
 
 ### Pendências reais
-1. Testar operações reais com contas editor/leitor quando existirem esses perfis; por enquanto, a produção tem somente os donos.
-1. Acesso administrativo: a correção de falha fechada na consulta MFA foi mesclada (ver `docs/estado-acesso-administrativo.md`). Permanecem pendentes o teste real de login/TOTP, a decisão sobre MFA obrigatório para proprietários, um método de recuperação/segundo fator de reserva e a conferência das configurações hospedadas de sessão e limites do Auth.
+1. Login e permissões de dono/editor/leitor foram validados com contas fictícias no Supabase local descartável. A produção continua sem perfis editor/leitor de pessoas reais; quando houver convidados autorizados, validar a entrega SMTP e o primeiro acesso, sem testes destrutivos em produção.
+1. Acesso administrativo: login local, RLS, convites, alteração, revogação e MFA TOTP passaram no GitHub Actions run `49337511472`. Nenhuma conta ou fator foi criado em produção. Permanecem pendentes a decisão sobre MFA obrigatório para proprietários, recuperação/segundo fator de reserva, conferência das configurações hospedadas de sessão/limites do Auth e validação da entrega SMTP real.
 2. **Backup das imagens — decisão registrada:** não implementar backup dos bytes do Storage; o responsável mantém cópias locais das imagens originais. A decisão está documentada e não é uma pendência.
 3. Planejar migração da chave pública Supabase legada para publishable, coordenada com FDS e demais clientes do projeto compartilhado.
 4. **Turnstile — validação manual concluída:** o responsável enviou três formulários em cada site. Os seis registros foram confirmados no banco em 14/12/2026. Não repetir testes em produção sem necessidade.
@@ -116,4 +116,4 @@ Esta seção prevalece sobre notas históricas anteriores quando houver divergê
 - Migration compartilhada `20261214152112_site_perfis_lock_last_owner_and_least_privilege` aplicada; privilégios excedentes removidos e proteção do último dono serializada por bloqueio transacional.
 - Edge Function `admin-perfis` versão 4 ativa com JWT obrigatório, verificação de dono por site, MFA AAL2 quando houver TOTP e alterações submetidas às policies RLS.
 - Painel Move recebeu gerenciamento de perfis: convite de editor/leitor, alteração de nível e revogação sem apagar a conta Auth.
-- Concluído: Move PR #36 mesclada (`c4c392133859d6034cd93c1465c2e8e44c4ab9e9`), CI aprovada e painel atualizado confirmado no site público. Pendente apenas teste real de convite/e-mail/login com destinatários autorizados. Nenhuma conta real foi criada ou alterada.
+- Concluído: Move PR #36 mesclada (`c4c392133859d6034cd93c1465c2e8e44c4ab9e9`), CI aprovada e painel atualizado confirmado no site público. A integração de perfis foi aprovada no Auth local; convites foram capturados pelo Mailpit. A entrega SMTP em produção permanece sem teste; nenhuma conta real foi criada ou alterada.
