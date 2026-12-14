@@ -30,7 +30,7 @@ function buscar(no, fn) {
 
 async function montar({ falhar = false, substituir = false, live = true } = {}) {
   const gravacoes = [];
-  const foto = { id: 'foto-1', url: 'https://exemplo.invalid/foto.webp', alt: 'Descrição antiga', position: 0, live };
+  const foto = { id: 'foto-1', url: 'https://exemplo.invalid/foto.webp', alt: 'Descrição antiga', legenda: 'Legenda antiga', position: 0, live };
   const sb = {
     from() {
       return {
@@ -68,31 +68,36 @@ async function montar({ falhar = false, substituir = false, live = true } = {}) 
   const raiz = PN.fotos({ grupo: 'banner', max: 1, substituir });
   await raiz.carregar();
   const campo = buscar(raiz, n => n.tag === 'input' && n.props['aria-label'] === 'Descrição da foto 1');
-  const botao = buscar(raiz, n => n.tag === 'button' && n.props.text === 'Salvar descrição');
+  const campoLegenda = buscar(raiz, n => n.tag === 'input' && n.props['aria-label'] === 'Legenda visível da foto 1');
+  const botao = buscar(raiz, n => n.tag === 'button' && n.props.text === 'Salvar textos');
   const entrada = buscar(raiz, n => n.tag === 'input' && n.props.type === 'file');
   const adicionar = buscar(raiz, n => n.tag === 'button' && (n.text === 'Trocar banner' || n.text === '＋ Adicionar banner'));
-  assert.ok(campo, 'campo de descrição deve aparecer');
-  assert.ok(botao, 'botão Salvar descrição deve aparecer');
-  return { campo, botao, entrada, adicionar, gravacoes, foto, falhar };
+  assert.ok(campo, 'campo de descrição acessível deve aparecer');
+  assert.ok(campoLegenda, 'campo de legenda visível deve aparecer');
+  assert.ok(botao, 'botão Salvar textos deve aparecer');
+  return { campo, campoLegenda, botao, entrada, adicionar, gravacoes, foto, falhar };
 }
 
 test('foto: não grava automaticamente; só salva após tocar no botão', async () => {
   const r = await montar();
   assert.equal(r.botao.disabled, true);
   r.campo.value = 'Nova descrição';
+  r.campoLegenda.value = 'Legenda nova';
   await r.campo.listeners.input();
+  await r.campoLegenda.listeners.input();
   assert.equal(r.botao.disabled, false);
   assert.equal(r.gravacoes.length, 0);
   await r.botao.listeners.click();
   assert.equal(r.gravacoes.length, 1);
   assert.equal(r.gravacoes[0].alt, 'Nova descrição');
+  assert.equal(r.gravacoes[0].legenda, 'Legenda nova');
   assert.equal(r.botao.disabled, true);
 });
 
 test('foto: erro ao salvar é mostrado e não confirma sucesso', async () => {
   const r = await montar({ falhar: true });
-  r.campo.value = 'Descrição que falhará';
-  await r.campo.listeners.input();
+  r.campoLegenda.value = 'Legenda que falhará';
+  await r.campoLegenda.listeners.input();
   await r.botao.listeners.click();
   assert.equal(r.gravacoes.length, 1);
   assert.equal(r.botao.disabled, false);
@@ -108,6 +113,7 @@ test('banner: substitui somente a imagem e preserva se estava escondido', async 
   assert.equal(r.gravacoes.length, 1);
   assert.equal(r.gravacoes[0].url, 'https://exemplo.invalid/nova.webp');
   assert.equal(r.gravacoes[0].alt, '');
+  assert.equal(r.gravacoes[0].legenda, '');
   assert.equal(r.foto.live, false);
   assert.equal(r.foto.url, 'https://exemplo.invalid/nova.webp');
 });
