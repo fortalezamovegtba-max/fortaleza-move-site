@@ -12,5 +12,7 @@ test('a seção Contato permanece fixa para não reiniciar o iframe do Turnstile
   assert.match(funcao, /var fixa = secs\.contato/);
   assert.match(funcao, /main\.insertBefore\(secs\[id\], fixa\)/);
   assert.match(funcao, /main\.insertBefore\(secs\[id\], depois\)/);
-  assert.doesNotMatch(funcao, /ord\.forEach\(function \(id\) \{ main\.appendChild\(secs\[id\]\); \}\);/);
+  const ramoFixo = funcao.match(/if \(fixa\) \{([\s\S]*?)\n    \} else \{/);
+  assert.ok(ramoFixo, 'ramo com Contato fixo não encontrado');
+  assert.doesNotMatch(ramoFixo[1], /appendChild/);
 });
