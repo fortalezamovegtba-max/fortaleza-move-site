@@ -23,13 +23,16 @@
 
 ## Pendências e decisões
 
-1. **Proteção contra senhas vazadas:** o Supabase Auth informa `Leaked Password Protection Disabled`. Habilitar exige autorização e testes de cadastro, troca e recuperação de senha.
-2. **MFA obrigatório:** a função `private.site_2fa_ok()` aceita contas sem fator verificado. Definir política para dono/administradores e recuperação antes de alterar.
-3. **Legenda visível nas fotos:** se o texto digitado deve aparecer junto da imagem, falta campo próprio e renderização pública. O botão atual salva somente o atributo acessível `alt`.
-4. **Cabeçalhos HTTP:** conferir CSP e demais cabeçalhos realmente entregues pelo domínio. A leitura do HTML e do banco não comprova os cabeçalhos da resposta.
-5. **Backup do Storage:** o backup do painel guarda dados e URLs, mas não os bytes das imagens. Definir retenção e teste de restauração dos objetos.
-6. **Chave pública Supabase:** o site ainda usa chave pública legada `anon`. Planejar migração para `sb_publishable_` junto com FDS e outros clientes do mesmo projeto. A chave pública não é segredo.
-7. **DNS e domínio:** não foram alterados nem auditados nesta rodada; manter como etapa separada.
+1. **MFA obrigatório:** a função `private.site_2fa_ok()` aceita contas sem fator verificado. Definir política para dono/administradores e recuperação antes de alterar.
+2. **Legenda visível nas fotos:** se o texto digitado deve aparecer junto da imagem, falta campo próprio e renderização pública. O botão atual salva somente o atributo acessível `alt`.
+3. **Cabeçalhos HTTP:** conferir CSP e demais cabeçalhos realmente entregues pelo domínio. A leitura do HTML e do banco não comprova os cabeçalhos da resposta.
+4. **Backup do Storage:** o backup do painel guarda dados e URLs, mas não os bytes das imagens. Definir retenção e teste de restauração dos objetos.
+5. **Chave pública Supabase:** o site ainda usa chave pública legada `anon`. Planejar migração para `sb_publishable_` junto com FDS e outros clientes do mesmo projeto. A chave pública não é segredo.
+6. **DNS e domínio:** não foram alterados nem auditados nesta rodada; manter como etapa separada.
+
+### Decisão registrada — fora das pendências recorrentes
+
+A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do responsável, sem prazo definido, até nova decisão expressa. Não contratar nem iniciar upgrade do plano. Em auditorias futuras, não reapresentar como tarefa pendente; se o alerta técnico continuar visível, tratá-lo apenas como limitação conhecida e decisão adiada.
 
 ## Pull requests e histórico
 
