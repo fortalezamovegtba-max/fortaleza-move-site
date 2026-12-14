@@ -1,0 +1,27 @@
+name: Administracao de perfis
+on:
+  pull_request:
+    paths:
+      - "painel/abas-gestao.js"
+      - ".github/workflows/admin-perfis.yml"
+  push:
+    branches: [main, security/admin-perfis-control]
+    paths:
+      - "painel/abas-gestao.js"
+      - ".github/workflows/admin-perfis.yml"
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Verificar sintaxe do painel
+        run: node --check painel/abas-gestao.js
+      - name: Verificar integracao da administracao
+        run: |
+          grep -F 'functions.invoke("admin-perfis"' painel/abas-gestao.js
+          grep -F 'var ehAtual = p.user_id === PN.e.uid' painel/abas-gestao.js
+          grep -F 'Retirar acesso' painel/abas-gestao.js
