@@ -12,7 +12,7 @@
 ## Concluído e verificado
 
 - Projeto Supabase ativo e saudável; migração `20261214032901_site_tables_least_privilege` registrada.
-- Edge Function `contato-publico-move` ACTIVE, versão 3. O handler valida origem/hostname, token Turnstile, ação `contato`, campos e grava com credencial de servidor, fixando `site = 'move'`.
+- Edge Function `contato-publico-move` ACTIVE, versão 4. O handler valida origem/hostname, token Turnstile, ação `contato`, campos e grava com credencial de servidor, fixando `site = 'move'`.
 - Foram confirmados no banco três envios de formulário da Move e três do FDS (seis registros no total) em 14/12/2026. O conteúdo pessoal dos registros não foi exposto nesta documentação. Nenhum valor de segredo foi lido.
 - A função Move e a função FDS são separadas; a função FDS `contato-publico` também está ACTIVE, versão 5.
 - O formulário não faz INSERT direto do navegador em `site_leads`.
@@ -114,6 +114,6 @@ Esta seção prevalece sobre notas históricas anteriores quando houver divergê
 
 ### Administração de perfis — atualização 14/12/2026
 - Migration compartilhada `20261214152112_site_perfis_lock_last_owner_and_least_privilege` aplicada; privilégios excedentes removidos e proteção do último dono serializada por bloqueio transacional.
-- Edge Function `admin-perfis` versão 3 ativa com JWT obrigatório, verificação de dono por site, MFA AAL2 quando houver TOTP e alterações submetidas às policies RLS.
+- Edge Function `admin-perfis` versão 4 ativa com JWT obrigatório, verificação de dono por site, MFA AAL2 quando houver TOTP e alterações submetidas às policies RLS.
 - Painel Move recebeu gerenciamento de perfis: convite de editor/leitor, alteração de nível e revogação sem apagar a conta Auth.
 - Pendente: CI, revisão e merge da PR; teste real de convite/e-mail/login com destinatários autorizados. Nenhuma conta real foi criada ou alterada.
