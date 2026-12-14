@@ -1,9 +1,18 @@
-name: Testes de seguranca MFA
+name: Testes de seguranca do painel administrativo
 
 on:
+  pull_request:
+    paths:
+      - "painel/**"
+      - "tests/painel/**"
+      - ".github/workflows/mfa-security-checks.yml"
+      - "docs/estado-acesso-administrativo.md"
   push:
-    branches:
-      - security/fix-mfa-pending-factor-cleanup
+    branches: [main]
+    paths:
+      - "painel/**"
+      - "tests/painel/**"
+      - ".github/workflows/mfa-security-checks.yml"
   workflow_dispatch:
 
 permissions:
@@ -12,13 +21,20 @@ permissions:
 jobs:
   testes:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Baixar codigo
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Preparar Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
       - name: Verificar sintaxe JavaScript
-        run: find . -type f -name '*.js' -print0 | xargs -0 -n1 node --check
-      - name: Testar limpeza de MFA com autenticacao simulada
-        run: node --test tests/painel/mfa-pending-cleanup.test.mjs
-      - name: Verificar espacos e conflitos
+        run: |
+          node --check painel/nucleo.js
+          node --check painel/abas-gestao.js
+          node --check painel/abas-conteudo.js
+      - name: Testar regras de papéis e fluxo MFA
+        run: node --test tests/painel/*.test.mjs
+      - name: Verificar espaços e conflitos
         run: git diff --check
