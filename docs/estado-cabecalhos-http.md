@@ -15,7 +15,7 @@ A seção Contato permanece fixa durante a reorganização das seções do site 
 
 - Correção integrada pela PR #24.
 - Testes específicos do Turnstile e verificações gerais de segurança concluídos com sucesso.
-- A validação final do widget real no site publicado, usando navegador e formulário, ainda precisa ser feita.
+- Validação manual concluída pelo responsável: três formulários enviados na Move e três no FDS. Os seis registros foram confirmados no Supabase em 14/12/2026. Não é necessário repetir o teste nesta rodada.
 
 ## Limitações dos cabeçalhos HTTP
 
