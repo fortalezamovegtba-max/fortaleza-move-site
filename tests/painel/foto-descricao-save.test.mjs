@@ -67,7 +67,7 @@ async function montar({ falhar = false, substituir = false, live = true } = {}) 
   vm.runInNewContext(source, context);
   const raiz = PN.fotos({ grupo: 'banner', max: 1, substituir });
   await raiz.carregar();
-  const campo = buscar(raiz, n => n.tag === 'input' && n.props['aria-label'] === 'Descrição da foto 1');
+  const campo = buscar(raiz, n => n.tag === 'input' && n.props['aria-label'] === 'Descrição acessível da foto 1');
   const campoLegenda = buscar(raiz, n => n.tag === 'input' && n.props['aria-label'] === 'Legenda visível da foto 1');
   const botao = buscar(raiz, n => n.tag === 'button' && n.props.text === 'Salvar textos');
   const entrada = buscar(raiz, n => n.tag === 'input' && n.props.type === 'file');
