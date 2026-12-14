@@ -5,7 +5,7 @@
   var cfg = Object.assign({}, D);
 
   // Cópia local (só dados públicos) para o site continuar útil se o Supabase ou a internet falharem.
-  var CHAVE_CACHE = "fm-dados-v3";
+  var CHAVE_CACHE = "fm-dados-v4";
   function lerCache() { try { return JSON.parse(localStorage.getItem(CHAVE_CACHE) || "{}") || {}; } catch (e) { return {}; } }
   function gravarCache(parte) { try { var c = lerCache(); Object.assign(c, parte); localStorage.setItem(CHAVE_CACHE, JSON.stringify(c)); } catch (e) {} }
   function mesclar(lista) { (lista || []).forEach(function (row) { if (row && row.value != null && row.value !== "") cfg[row.key] = row.value; }); }
@@ -124,9 +124,18 @@
     if (box) {
       box.textContent = "";
       lista.forEach(function (f) {
+        var figura = document.createElement("figure");
+        figura.className = "galeria-foto";
         var im = document.createElement("img");
         im.src = f.url; im.alt = f.alt || ""; im.loading = "lazy"; im.decoding = "async";
-        box.appendChild(im);
+        figura.appendChild(im);
+        if (f.legenda) {
+          var legenda = document.createElement("figcaption");
+          legenda.className = "foto-legenda";
+          legenda.textContent = f.legenda;
+          figura.appendChild(legenda);
+        }
+        box.appendChild(figura);
       });
     }
     var main = document.getElementById("conteudo");
@@ -148,7 +157,7 @@
         sb.from("site_texts").select("key,value").eq("site", SITE),
         sb.from("site_settings").select("sections_order,sections_off").eq("site", SITE).maybeSingle(),
         sb.from("site_itens").select("id,colecao,titulo,texto,link,extra,position,live").eq("site", SITE).eq("live", true).in("colecao", ["cidades", "apps"]).order("position"),
-        sb.from("site_fotos").select("id,grupo,ref,url,alt,position,live").eq("site", SITE).eq("live", true).in("grupo", ["galeria", "item-apps"]).order("position")
+        sb.from("site_fotos").select("id,grupo,ref,url,alt,legenda,position,live").eq("site", SITE).eq("live", true).in("grupo", ["galeria", "item-apps"]).order("position")
       ]);
       r.forEach(function (x) { if (x.error) throw x.error; });
       var d = { textos: r[0].data || [], settings: r[1].data || null, itens: r[2].data || [], fotos: r[3].data || [] };
