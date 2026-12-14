@@ -2,6 +2,12 @@
 
 Site institucional da Fortaleza Move, publicado em https://move.fortalezadigitalsecurity.com.br.
 
+## Prévia do site no painel
+
+A tela inicial do painel exibe uma prévia visual da página pública, incluindo textos, configurações, cidades, aplicativos, galeria, banner e novidades publicados. O painel consulta apenas dados públicos/publicados e os envia ao quadro por `postMessage`. O iframe permanece em `sandbox="allow-scripts"`, sem `allow-same-origin`, sessão administrativa ou acesso ao armazenamento do painel.
+
+Na prévia, links e formulários ficam desativados. O Turnstile não é executado dentro do quadro; uma indicação informa que a verificação continua ativa no formulário público. O envio real continua exigindo token Turnstile validado no servidor. O teste automatizado fica em `tests/painel/preview-isolation.test.mjs`.
+
 ## Estrutura
 
 - Páginas públicas: `index.html`, `passageiro.html`, `motorista.html`, `comercio.html`, `novidades.html` e `404.html`.

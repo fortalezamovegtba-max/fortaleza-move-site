@@ -1,4 +1,5 @@
 // Carrega um único banner publicado, sem misturar com a galeria.
+  if (new URLSearchParams(location.search).get("painel-preview") === "1") return;
 (function () {
   "use strict";
   var C = window.MOV_CONFIG;
