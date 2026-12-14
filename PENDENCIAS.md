@@ -76,6 +76,7 @@ A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do r
 Esta seção prevalece sobre notas históricas anteriores quando houver divergência.
 
 ### Atualizações confirmadas
+- Registro final da documentação do acesso administrativo: PR #30 mesclada; commit `5deccef3382d2824843d70ffbe1b2e6c7dc5095f`. Testes da documentação aprovados.
 - Auditoria de acesso administrativo: PR #29 mesclada; falhas/níveis MFA inválidos agora bloqueiam a entrada no painel. Testes automatizados passaram. Detalhes e pendências em `docs/estado-acesso-administrativo.md`.
 - PR #24: correção do reposicionamento da seção Contato/iframe Turnstile mesclada. Teste específico e verificações gerais de segurança passaram.
 - PR #25: documentação de cabeçalhos e Turnstile atualizada e mesclada.
