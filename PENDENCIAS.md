@@ -1,3 +1,9 @@
+## Atualização de decisões e validações — 14/12/2026
+
+- **Turnstile:** validação manual concluída nos dois sites. Foram confirmados três registros de formulário em cada site (seis no total) no Supabase. Não é necessário novo envio de teste nesta rodada.
+- **Backup de imagens:** por decisão do responsável, não será desenvolvido backup adicional dos arquivos binários do Storage. As imagens originais já são guardadas em uma pasta própria e podem ser reenviadas. O backup atual de conteúdo/metadados permanece como está.
+- **Documentação contínua:** novas correções, resultados de testes, merges e decisões devem ser registrados nesta documentação conforme a auditoria avançar. Preservar o histórico abaixo.
+
 # Pendências — Fortaleza Move
 
 > Auditoria consolidada em 14/12/2026. Base: branch `main` no commit `1174d1b954ed384f9509a429dfa2c56b6d92b8ce`. Consultas de banco foram somente leitura no Supabase compartilhado `xefeimjmvofeujcqlnuv` (PostgreSQL 17.11).
@@ -6,7 +12,7 @@
 
 - Projeto Supabase ativo e saudável; migração `20261214032901_site_tables_least_privilege` registrada.
 - Edge Function `contato-publico-move` ACTIVE, versão 3. O handler valida origem/hostname, token Turnstile, ação `contato`, campos e grava com credencial de servidor, fixando `site = 'move'`.
-- O responsável informou que cadastrou o segredo Turnstile e enviou um formulário de teste. Nenhum valor de segredo foi lido.
+- Foram confirmados no banco três envios de formulário da Move e três do FDS (seis registros no total) em 14/12/2026. O conteúdo pessoal dos registros não foi exposto nesta documentação. Nenhum valor de segredo foi lido.
 - A função Move e a função FDS são separadas; a função FDS `contato-publico` também está ACTIVE, versão 5.
 - O formulário não faz INSERT direto do navegador em `site_leads`.
 - RLS ativo nas tabelas do site. A leitura pública de fotos e itens exige `live = true`; posts exigem `publicado = true`.
@@ -31,7 +37,7 @@
    default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xefeimjmvofeujcqlnuv.supabase.co; font-src 'self' data:; connect-src 'self' https://xefeimjmvofeujcqlnuv.supabase.co https://challenges.cloudflare.com; object-src 'none'; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
    ```
    Cabeçalhos adicionais: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` e `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`. Manter HSTS atual. A CSP permite os domínios exigidos pelo Turnstile em `script-src` e `frame-src`, conforme a documentação oficial da Cloudflare.
-4. **Backup do Storage:** o backup do painel guarda dados e URLs, mas não os bytes das imagens. Definir retenção e teste de restauração dos objetos.
+4. **Backup das imagens — decisão:** não implementar exportação/restauração dos arquivos binários do Storage nesta etapa. O responsável mantém cópias originais de todas as imagens em uma pasta própria e poderá reenviá-las se necessário. O backup atual continua cobrindo conteúdo, metadados e URLs; essa limitação é conhecida e aceita. Não tratar como pendência recorrente, salvo se o processo de armazenamento local mudar.
 5. **Chave pública Supabase:** o site ainda usa chave pública legada `anon`. Planejar migração para `sb_publishable_` junto com FDS e outros clientes do mesmo projeto. A chave pública não é segredo.
 6. **DNS e domínio:** não foram alterados nem auditados nesta rodada; manter como etapa separada.
 
@@ -76,9 +82,9 @@ Esta seção prevalece sobre notas históricas anteriores quando houver divergê
 
 ### Pendências reais
 1. Teste funcional de login/MFA no painel: conta sem fator, conta com TOTP, recuperação e troca de aparelho. Definir política e recuperação antes de exigir MFA.
-2. Testar restauração do Storage: o backup do painel contém metadados e URLs, não os bytes das imagens.
+2. **Backup das imagens — decisão registrada:** não implementar backup dos bytes do Storage; o responsável mantém cópias locais das imagens originais. A decisão está documentada e não é uma pendência.
 3. Planejar migração da chave pública Supabase legada para publishable, coordenada com FDS e demais clientes do projeto compartilhado.
-4. Fazer validação manual final do Turnstile no site publicado, incluindo carregar o formulário, completar o desafio e enviar um teste controlado.
+4. **Turnstile — validação manual concluída:** o responsável enviou três formulários em cada site. Os seis registros foram confirmados no banco em 14/12/2026. Não repetir testes em produção sem necessidade.
 5. Revisar a validade dos certificados TLS antes das datas de vencimento já registradas no documento.
 
 ### Decisões e limites
