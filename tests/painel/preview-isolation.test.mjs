@@ -23,7 +23,7 @@ test("painel envia somente conteúdo publicado", () => {
 test("site recebe dados apenas do pai e evita consultas diretas na prévia", () => {
   assert.match(site, /ev\.source !== parent/);
   assert.match(site, /fortaleza-preview-data/);
-  assert.match(site, /if \(!PREVIEW\)/);
+  assert.match(site, /if \\(PREVIEW\\)/);
   assert.match(site, /fortaleza-preview-ready/);
 });
 
