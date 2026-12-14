@@ -36,6 +36,9 @@ O responsável informou que cadastrou o segredo Turnstile e enviou um formulári
 
 ## Conteúdo, fotos e banner
 
+- O banner principal é carregado por `banner.js` somente quando existe registro `site_fotos` com `site = 'move'`, `grupo = 'banner'` e `live = true`; a URL passa pela validação `fotoOficial`. A verificação de modo de prévia fica dentro da função autoexecutável, evitando `return` inválido no escopo global.
+- O service worker usa cache `fm-v24` para invalidar a cópia anterior do JavaScript do banner após a correção.
+
 - Itens e fotos escondidos não aparecem no site público.
 - O banner principal tem área própria, separada da galeria, e só aparece quando publicado.
 - O painel permite salvar separadamente a descrição acessível (`alt`) e a legenda visível (`legenda`) pelo botão **Salvar textos**. A legenda aparece junto da foto no site quando preenchida.
