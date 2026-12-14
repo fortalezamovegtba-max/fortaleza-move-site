@@ -106,3 +106,9 @@ Detalhes importantes:
 
 - Move PR #33 (documentação da matriz de papéis) mesclada com commit `050306a3ef1f9b295e87b1036b83069a0fc74c96`.
 - Testes de documentação, segurança e Gitleaks concluíram SUCCESS.
+
+
+## Registro final da documentação — 14/12/2026
+
+- Move PR #34 mesclada com commit `e691d897cab6dbb6280d3750a4a68b41ad39dd63`.
+- Testes de documentação, segurança e Gitleaks concluíram SUCCESS.
