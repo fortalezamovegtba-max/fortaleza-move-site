@@ -46,7 +46,7 @@ O responsável informou que cadastrou o segredo Turnstile e enviou um formulári
 
 - Definir se MFA deve ser obrigatório para dono e administradores.
 - Implementar legenda visível de foto caso esse seja o texto desejado junto da imagem.
-- Conferir cabeçalhos HTTP reais do domínio.
+- Aplicar e conferir cabeçalhos HTTP de segurança quando a zona Cloudflare estiver ativa e o tráfego proxy confirmado; CSP via meta já cobre as 9 páginas HTML com `<head>`.
 - Validar backup e restauração dos arquivos do Storage; backup de conteúdo não inclui os bytes das imagens.
 - Planejar migração da chave pública legada `anon` para chave publishable, coordenando todos os clientes do projeto compartilhado.
 - Auditar DNS e domínio em etapa separada.
