@@ -1,7 +1,8 @@
 (function () {
   var C = window.MOV_CONFIG;
   var D = C.DEFAULTS;
-  var sb = window.supabase ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
+  var PREVIEW = new URLSearchParams(location.search).get("painel-preview") === "1";
+  var sb = !PREVIEW && window.supabase ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
   var cfg = Object.assign({}, D);
 
   // Cópia local (só dados públicos) para o site continuar útil se o Supabase ou a internet falharem.
@@ -226,12 +227,14 @@
   }
 
   var postsCache = [];
-  async function carregarPosts() {
+  async function carregarPosts(dadosPrevia) {
     var box = document.getElementById("posts");
     if (!box) return;
     var limite = parseInt(box.getAttribute("data-limit"), 10) || 12;
     var falhou = false, daCopia = false;
-    try {
+    if (PREVIEW) {
+      postsCache = Array.isArray(dadosPrevia) ? dadosPrevia.slice(0, limite) : [];
+    } else try {
       if (!sb) throw new Error("sem biblioteca");
       var r = await sb.from("site_posts").select("*").eq("site", SITE).eq("publicado", true)
         .order("destaque", { ascending: false }).order("criado_em", { ascending: false }).limit(limite);
@@ -363,11 +366,39 @@
     if (iosSafari) mostrarFaixa(true);
   })();
 
-  var guardado = lerCache().dados;
-  if (guardado) aplicarDados(guardado); else aplicarTextos();
-  iniciarFormulario();
-  carregarTextos();
-  carregarPosts();
+  if (PREVIEW) {
+    window.addEventListener("message", function (ev) {
+      if (ev.source !== parent || !ev.data || ev.data.type !== "fortaleza-preview-data" || ev.data.site !== SITE || !ev.data.dados) return;
+      var dados = ev.data.dados;
+      aplicarDados(dados);
+      carregarPosts(dados.posts || []);
+      var banner = (dados.fotos || []).filter(function (f) { return f.live === true && f.grupo === "banner" && C.fotoOficial(f.url); }).sort(function (a, b) { return a.position - b.position; })[0];
+      var area = document.getElementById("banner-area"), img = document.getElementById("banner-img"), legenda = document.getElementById("banner-legenda");
+      if (area && img) {
+        if (banner) { img.src = banner.url; img.alt = banner.alt || ""; area.hidden = false; if (legenda) { legenda.textContent = banner.legenda || ""; legenda.hidden = !banner.legenda; } }
+        else area.hidden = true;
+      }
+      var form = document.getElementById("form-contato");
+      if (form) {
+        form.querySelectorAll("input,textarea,button").forEach(function (campo) { campo.disabled = true; });
+        var widget = form.querySelector(".cf-turnstile");
+        if (widget) widget.textContent = "Verificação Cloudflare ativa no site público. O desafio não é executado na prévia isolada.";
+        var enviar = document.getElementById("fc-enviar");
+        if (enviar) enviar.textContent = "Envio desativado na prévia";
+      }
+      window.parent.postMessage({ type: "fortaleza-preview-ready", site: SITE }, "*");
+    });
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("a");
+      if (a) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+    }, true);
+  } else {
+    var guardado = lerCache().dados;
+    if (guardado) aplicarDados(guardado); else aplicarTextos();
+    iniciarFormulario();
+    carregarTextos();
+    carregarPosts();
+  }
 })();
 
 // WhatsApp: abre o aplicativo sem passar pela página intermediária do wa.me (que deixava a tela em branco).
