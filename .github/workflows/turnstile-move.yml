@@ -1,0 +1,26 @@
+name: Turnstile Move - testes de segurança
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - security/turnstile-move-contact
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Verificar sintaxe JavaScript
+        run: |
+          node --check site.js
+          node --check supabase/functions/contato-publico-move/handler.mjs
+          node --check tests/security/turnstile-move.test.mjs
+      - name: Executar testes de segurança
+        run: node --test tests/security/turnstile-move.test.mjs
