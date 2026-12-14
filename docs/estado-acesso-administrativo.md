@@ -112,3 +112,22 @@ Detalhes importantes:
 
 - Move PR #34 mesclada com commit `e691d897cab6dbb6280d3750a4a68b41ad39dd63`.
 - Testes de documentação, segurança e Gitleaks concluíram SUCCESS.
+
+
+## Administração de perfis — atualização de 14/12/2026
+
+- A migration compartilhada `20261214152112_site_perfis_lock_last_owner_and_least_privilege` foi aplicada no Supabase.
+- A tabela `public.site_perfis` deixou de conceder `TRUNCATE`, `TRIGGER` e `REFERENCES` ao papel `authenticated`; os privilégios necessários de leitura e manipulação continuam sujeitos às políticas RLS.
+- O gatilho de proteção do último dono agora usa bloqueio transacional por site (`pg_advisory_xact_lock`) antes de verificar a existência de outro dono.
+- A Edge Function compartilhada `admin-perfis` está ativa na versão 3, com JWT obrigatório, origens oficiais restritas, verificação de dono no site solicitado e exigência AAL2 quando a conta possui TOTP verificado.
+- As mutações de perfis usam a sessão autenticada do proprietário e continuam sujeitas a RLS e ao histórico de auditoria.
+- O painel Move permite convidar editor/leitor, alterar nível e retirar acesso. O dono não pode alterar nem revogar o próprio perfil.
+- A retirada remove somente o perfil Move, sem apagar a conta Auth nem o acesso independente ao FDS.
+
+### Validação e limites
+
+- Migration aplicada e confirmada no histórico do projeto compartilhado.
+- Edge Function implantada e ativa na versão 3.
+- CI, revisão e merge da alteração do site ainda pendentes.
+- Convite, entrega de e-mail e login real de editor/leitor ainda não foram testados; nenhuma conta real foi criada ou alterada.
+- MFA obrigatório para todas as contas e recuperação continuam pendentes.
