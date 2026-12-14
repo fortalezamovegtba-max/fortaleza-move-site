@@ -12,7 +12,8 @@ function chaveServidor(): string {
 }
 
 Deno.serve(criarHandler({
-  turnstileSecret: Deno.env.get('TURNSTILE_SECRET_KEY') ?? '',
+  turnstileSecret: Deno.env.get('TURNSTILE_SECRET_KEY_MOVE') ??
+    Deno.env.get('TURNSTILE_SECRET_KEY') ?? '',
   supabaseUrl: Deno.env.get('SUPABASE_URL') ?? '',
   serviceKey: chaveServidor()
 }));
