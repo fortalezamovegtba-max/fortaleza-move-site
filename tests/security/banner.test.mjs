@@ -26,7 +26,7 @@ test('banner tem gerenciador separado e limite de uma imagem substituível', () 
 test('a página inicial possui área independente para o banner', () => {
   assert.match(index, /id="banner-area"[^>]*data-sec="banner"/);
   assert.match(index, /id="banner-img"/);
-  assert.match(index, /<script src="banner\.js"><\/script>/);
+  assert.match(index, /<script src="banner\.js" defer><\/script>/);
 });
 
 test('o banner fica acima do bloco de apresentação', () => {

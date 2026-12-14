@@ -32,7 +32,7 @@ O responsável informou que cadastrou o segredo Turnstile e enviou um formulári
 
 - Itens e fotos escondidos não aparecem no site público.
 - O banner principal tem área própria, separada da galeria, e só aparece quando publicado.
-- O botão **Salvar descrição** grava o atributo acessível `alt`. Ele não cria legenda visível junto da imagem.
+- O painel permite salvar separadamente a descrição acessível (`alt`) e a legenda visível (`legenda`) pelo botão **Salvar textos**. A legenda aparece junto da foto no site quando preenchida.
 
 ## Testes e documentação
 
@@ -45,7 +45,7 @@ O responsável informou que cadastrou o segredo Turnstile e enviou um formulári
 ## Itens ainda pendentes
 
 - Definir se MFA deve ser obrigatório para dono e administradores.
-- Implementar legenda visível de foto caso esse seja o texto desejado junto da imagem.
+- PR #20: legenda visual e botão **Salvar textos** implementados e mesclados; a coluna correspondente está registrada no Supabase.
 - Aplicar e conferir cabeçalhos HTTP de segurança quando a zona Cloudflare estiver ativa e o tráfego proxy confirmado; CSP via meta já cobre as 9 páginas HTML com `<head>`.
 - Validar backup e restauração dos arquivos do Storage; backup de conteúdo não inclui os bytes das imagens.
 - Planejar migração da chave pública legada `anon` para chave publishable, coordenando todos os clientes do projeto compartilhado.
