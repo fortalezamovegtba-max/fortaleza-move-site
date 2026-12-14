@@ -1,26 +1,54 @@
 # Fortaleza Move — site
 
-Site institucional da Fortaleza Move (corridas de carro, mototáxi e encomendas), publicado em
-https://move.fortalezadigitalsecurity.com.br pelo GitHub Pages.
+Site institucional da Fortaleza Move, publicado em https://move.fortalezadigitalsecurity.com.br.
 
-- Páginas públicas: `index.html`, `passageiro.html`, `motorista.html`, `comercio.html`, `novidades.html`, `404.html`.
-- Painel administrativo: `admin.html` + `admin.js` (sem link nas páginas públicas).
-- Dois aplicativos instaláveis (PWA): `manifest.webmanifest` (site) e `admin.webmanifest` (painel); `sw.js` é o service worker.
-- Conteúdo dinâmico (novidades, textos, cidades, fotos) vem do Supabase. `config.js` contém só a chave **pública** (anon); as permissões são garantidas por RLS no banco.
-- Ao mudar arquivos, aumente a versão `VERSAO` em `sw.js`.
+## Estrutura
 
-## Aplicativos
-A área "Baixe os aplicativos" (página inicial) é editada no painel, aba **Aplicativos**: textos, link e foto de cada app.
-O site e o painel só aceitam o link da página do aplicativo oficial na Google Play (pacotes em `config.js`).
+- Páginas públicas: `index.html`, `passageiro.html`, `motorista.html`, `comercio.html`, `novidades.html` e `404.html`.
+- Painel administrativo: `admin.html` e arquivos em `painel/`.
+- Cartão digital: diretório `cartao/`.
+- Site e painel são instaláveis como PWA; `sw.js` controla o cache público.
+- Conteúdo e contatos usam o Supabase `xefeimjmvofeujcqlnuv`, compartilhado com Fortaleza Digital Security.
+- Ao alterar arquivos públicos, atualizar a versão do service worker.
 
-## Segurança
-- As permissões de gravação são conferidas no banco (RLS); a chave em `config.js` é a pública.
-- Todas as páginas têm Content-Security-Policy. **Não use `<script>` embutido nem `onclick=`/`onerror=` no HTML.**
-  Ao trocar a versão do supabase-js, atualize o caminho na política e o `integrity` em todas as páginas.
-- Painel: sai sozinho após 30 min sem uso, troca de senha pede a senha atual, não abre dentro de moldura.
-- Verificação em duas etapas (TOTP do Supabase Auth), ligada e desligada no painel, aba **Conta**. Com um
-  autenticador confirmado, o banco só aceita a conta depois do código: `site_is_admin()` chama
-  `seguranca.segunda_etapa_ok()`, e essa trava vale para textos, publicações e fotos. A tela do painel é só a
-  porta; **não troque a trava do banco por verificação no navegador**. Sem autenticador, o login continua só com senha.
-- Autenticador perdido e sem a chave anotada: o responsável remove o fator do usuário direto no Supabase (Auth).
-- Toda foto é redesenhada antes do envio (remove localização GPS e dados do aparelho).
+## Formulário de contato
+
+O formulário usa a Edge Function `contato-publico-move`, atualmente ACTIVE (versão 3). A função verifica origem e hostname autorizados, valida o token Turnstile no servidor, confere a ação `contato`, valida os campos e grava com credencial de servidor usando `site = 'move'`.
+
+O responsável informou que cadastrou o segredo Turnstile e enviou um formulário de teste. O valor do segredo não deve ser colocado no repositório. A função está configurada com `verify_jwt = false` porque é uma rota pública; a proteção obrigatória ocorre dentro do próprio handler, não no navegador.
+
+## Segurança confirmada
+
+- RLS habilitado nas tabelas públicas do site.
+- Visitantes anônimos só leem fotos e itens com `live = true`; posts exigem `publicado = true`.
+- O painel grava conteúdo sob as policies RLS e os papéis de acesso.
+- A migração de privilégio mínimo removeu permissões desnecessárias como TRUNCATE, TRIGGER e REFERENCES de `anon` e `authenticated`.
+- O formulário não faz INSERT direto no navegador; a Edge Function grava o lead.
+- O bucket `site-fotos` é público para imagens destinadas à publicação, com limite de 5 MiB e MIME JPEG/PNG/WebP. Escrita e exclusão exigem papel autorizado e pasta correta.
+- O painel usa TOTP quando a conta já cadastrou um fator verificado. Atualmente, MFA ainda não é obrigatório para todas as contas.
+- As fotos enviadas são processadas antes do armazenamento para remover metadados do aparelho.
+
+## Conteúdo, fotos e banner
+
+- Itens e fotos escondidos não aparecem no site público.
+- O banner principal tem área própria, separada da galeria, e só aparece quando publicado.
+- O botão **Salvar descrição** grava o atributo acessível `alt`. Ele não cria legenda visível junto da imagem.
+
+## Testes e documentação
+
+- PR #15: implementação Turnstile Move; testes de segurança aprovados e workflow aprovado.
+- PR #16: integração de conteúdo publicado, banner e Turnstile; verificações e Gitleaks aprovados.
+- PR #18: privilégio mínimo nas tabelas do site; migração registrada no Supabase.
+- Consulte [PENDENCIAS.md](PENDENCIAS.md) para evidências, itens pendentes e estado da auditoria.
+- Consulte [CHANGELOG.md](CHANGELOG.md) para as principais alterações concluídas.
+
+## Itens ainda pendentes
+
+- Habilitar proteção contra senhas vazadas no Supabase Auth, após autorização e teste.
+- Definir se MFA deve ser obrigatório para dono e administradores.
+- Implementar legenda visível de foto caso esse seja o texto desejado junto da imagem.
+- Conferir cabeçalhos HTTP reais do domínio.
+- Validar backup e restauração dos arquivos do Storage; backup de conteúdo não inclui os bytes das imagens.
+- Planejar migração da chave pública legada `anon` para chave publishable, coordenando todos os clientes do projeto compartilhado.
+- Auditar DNS e domínio em etapa separada.
+
