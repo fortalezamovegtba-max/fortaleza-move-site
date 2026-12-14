@@ -34,6 +34,9 @@ jobs:
           node --check painel/nucleo.js
           node --check painel/abas-gestao.js
           node --check painel/abas-conteudo.js
+          node --check banner.js
+          node --check site.js
+          node --check sw.js
       - name: Testar regras de papéis e fluxo MFA
         run: node --test tests/painel/*.test.mjs
       - name: Verificar espaços e conflitos

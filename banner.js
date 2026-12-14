@@ -1,7 +1,10 @@
 // Carrega um único banner publicado, sem misturar com a galeria.
-  if (new URLSearchParams(location.search).get("painel-preview") === "1") return;
 (function () {
   "use strict";
+
+  // A prévia recebe o banner pelo painel e não deve consultar o Supabase.
+  if (new URLSearchParams(location.search).get("painel-preview") === "1") return;
+
   var C = window.MOV_CONFIG;
   var area = document.getElementById("banner-area");
   var img = document.getElementById("banner-img");
