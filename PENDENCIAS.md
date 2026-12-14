@@ -15,7 +15,7 @@
 - O bucket `site-fotos` é público, limitado a 5 MiB e JPEG/PNG/WebP. As policies de Storage limitam escrita/alteração/exclusão a usuário autenticado com papel de editor/dono e pasta `digital/` ou `move/`.
 - Conteúdo escondido não é exibido no site público.
 - Banner principal separado da galeria e controlado pelo painel; o banner público só carrega se estiver publicado.
-- Botão **Salvar descrição** implementado no painel. Salva `alt` (texto acessível), não uma legenda visual.
+- PR #20 implementou o botão **Salvar textos**, que grava separadamente `alt` (descrição acessível) e `legenda` (texto visível).
 - PR #15 mesclada; os dois workflows consultados terminaram SUCCESS, e os testes de segurança registraram 13 aprovados.
 - PR #16 mesclada; verificações, 24 testes automatizados e Gitleaks passaram (2/2 jobs).
 - PR #18 mesclada; migração de privilégio mínimo registrada no Supabase.
@@ -24,7 +24,7 @@
 ## Pendências e decisões
 
 1. **MFA obrigatório:** a função `private.site_2fa_ok()` aceita contas sem fator verificado. Definir política para dono/administradores e recuperação antes de alterar.
-2. **Legenda visível nas fotos:** se o texto digitado deve aparecer junto da imagem, falta campo próprio e renderização pública. O botão atual salva somente o atributo acessível `alt`.
+2. **Legenda visível nas fotos:** concluída pela PR #20, já mesclada. O painel salva `alt` e `legenda` separadamente, e o site exibe a legenda quando preenchida.
 3. **Cabeçalhos HTTP e CSP:** a verificação externa de 14/12/2026 confirmou HSTS (`max-age=31556952`), mas não encontrou CSP como cabeçalho HTTP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy ou Permissions-Policy. Na branch deste PR, as 9 páginas HTML com `<head>` agora possuem CSP via meta tag. A política da página principal mantém permitidos os recursos necessários ao Supabase e ao Cloudflare Turnstile (`challenges.cloudflare.com`) em `script-src`, `connect-src` e `frame-src`; os estilos inline existentes também foram considerados. Foi criado teste automatizado que verifica a cobertura das páginas e a presença das permissões do Turnstile; os testes de segurança, Turnstile, sintaxe JavaScript e Gitleaks concluíram SUCCESS no commit mais recente desta branch. **Cabeçalhos HTTP continuam pendentes:** a zona raiz `fortalezadigitalsecurity.com.br` consultada na Cloudflare aparece com status `pending`; o subdomínio Move não aparece como zona separada, e não há confirmação de que o tráfego esteja passando pela Cloudflare. Nenhuma regra foi aplicada e o DNS não foi alterado. Quando a zona estiver ativa e o proxy confirmado, aplicar cabeçalhos específicos para Move: CSP permitindo scripts e frames do Turnstile, conexões ao Turnstile e Supabase, recursos locais e estilos inline; X-Frame-Options `DENY`; X-Content-Type-Options `nosniff`; Referrer-Policy `strict-origin-when-cross-origin`; Permissions-Policy restringindo câmera, microfone, geolocalização e pagamentos. Manter HSTS atual, sem preload ou ampliação de escopo. TLS 1.3 válido; HTTP redireciona com 301 para HTTPS. Certificados FDS e Move vencem em 27/01/2027 e 10/02/2027, respectivamente (datas verificadas em 14/12/2026).
    **Configuração preparada para o cabeçalho HTTP CSP Move (ainda não aplicada):**
    ```
@@ -47,7 +47,7 @@ A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do r
 - PR #15: proteção Turnstile Move; mesclada.
 - PR #16: integração de conteúdo publicado, banner e Turnstile; mesclada.
 - PR #18: privilégios mínimos nas tabelas de conteúdo; mesclada.
-- Não há PR aberta no repositório Move nesta auditoria.
+- PR #21: otimização do carregamento do Turnstile; aberta, aguardando verificações e revisão.
 
 ## Limites desta auditoria
 
@@ -56,10 +56,9 @@ A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do r
 - Não foram executados testes de login/MFA, restauração do Storage ou auditoria externa dos cabeçalhos HTTP.
 
 
-## Legendas visíveis das fotos — implementação em revisão
+## Legendas visíveis das fotos — concluído
 
-- Foi preparada uma coluna `legenda` separada de `alt`, com limite de 300 caracteres.
-- O painel terá campos independentes para descrição acessível e legenda visível, salvos pelo botão **Salvar textos**.
-- A legenda será exibida junto da foto nas áreas públicas de galeria/portfólio e no banner quando preenchida.
-- A migração SQL está versionada no repositório Fortaleza Move porque os dois sites usam o mesmo projeto Supabase. Ela ainda **não foi aplicada** no banco de produção.
-- A alteração está em branch/PR para revisão. Não houve publicação nem alteração de dados existentes.
+- PR #20 mesclada: o painel salva separadamente `alt` e `legenda` pelo botão **Salvar textos**.
+- A legenda é exibida na galeria, nas fotos dos aplicativos e no banner quando preenchida.
+- A coluna `public.site_fotos.legenda` está criada no Supabase, com limite de 300 caracteres.
+- A migração `20261214070000_add_site_fotos_legenda` está registrada no projeto compartilhado.
