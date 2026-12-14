@@ -1,27 +1,35 @@
-# Estado dos cabeçalhos HTTP — Fortaleza Move
+# Estado dos cabeçalhos HTTP e proteção anti-robô — Fortaleza Move
 
 ## Situação confirmada em 14/12/2026
 
-O site é servido pelo GitHub Pages. A zona DNS está em modo Somente DNS na Cloudflare; portanto, as respostas públicas não passam pelo proxy da Cloudflare.
+O site é servido pelo GitHub Pages. A zona DNS está em modo Somente DNS na Cloudflare; as respostas públicas não passam pelo proxy da Cloudflare.
 
 - HSTS já é entregue pelo GitHub Pages.
-- A CSP existente permanece nas meta tags HTML e não foi alterada nesta tarefa.
-- As páginas HTML já tinham `strict-origin-when-cross-origin` ou `no-referrer`, com exceção da página de redirecionamento administrativo; ela agora declara `strict-origin-when-cross-origin`.
+- A CSP existente permanece nas meta tags HTML e não foi alterada nesta auditoria.
+- As páginas HTML declaram `strict-origin-when-cross-origin` ou mantêm `no-referrer`; a página de redirecionamento administrativo também declara a política.
 - As políticas mais restritivas `no-referrer` foram preservadas.
 
-## Limitações e melhorias futuras
+## Proteção Cloudflare Turnstile
+
+A seção Contato permanece fixa durante a reorganização das seções do site pelo painel administrativo. Isso evita mover o iframe do Turnstile e provocar uma reinicialização desnecessária do widget.
+
+- Correção integrada pela PR #24.
+- Testes específicos do Turnstile e verificações gerais de segurança concluídos com sucesso.
+- A validação final do widget real no site publicado, usando navegador e formulário, ainda precisa ser feita.
+
+## Limitações dos cabeçalhos HTTP
 
 Sem uma camada que controle os cabeçalhos HTTP de resposta, meta tags não substituem todos os cabeçalhos de segurança.
 
-Permanecem como melhorias futuras, condicionadas à escolha e validação de uma camada de entrega compatível com GitHub Pages:
+Permanecem como limitações técnicas do GitHub Pages:
 
 - `X-Frame-Options` (ou política equivalente via CSP por cabeçalho).
 - `X-Content-Type-Options: nosniff`.
 
-Não ativar proxy, não alterar DNS e não aplicar regras na VPS como parte desta alteração.
+Não ativar proxy, não alterar DNS e não aplicar regras na VPS como parte desta auditoria. Qualquer mudança futura na infraestrutura exige decisão e autorização separadas.
 
 ## Validação
 
-O teste automatizado verifica que cada página HTML com `<head>` declara `strict-origin-when-cross-origin` ou mantém `no-referrer`. Os testes CSP existentes continuam responsáveis por validar a política atual e os domínios necessários ao Supabase e ao Cloudflare Turnstile.
+Os testes automatizados verificam a política Referrer-Policy, a CSP e o comportamento de reorganização das seções sem mover a seção Contato. A aprovação automatizada não substitui o teste funcional do Turnstile real no site publicado.
 
-A presença da meta tag não significa que todos os cabeçalhos HTTP estejam implementados.
+A presença de meta tags não significa que todos os cabeçalhos HTTP de resposta estejam implementados.
