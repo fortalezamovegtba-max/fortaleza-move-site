@@ -100,3 +100,9 @@ Detalhes importantes:
 
 - A migration de permissões foi aplicada no Supabase com a versão `20261214150441_admin_roles_least_privilege`.
 - FDS PR #42 alinhou o nome do arquivo SQL versionado ao histórico de produção; merge commit `d2a42931c92024cf7d3df7b83b8ab4e291e4a869`. O SQL não foi reaplicado.
+
+
+## Registro de mesclagem da documentação — 14/12/2026
+
+- Move PR #33 (documentação da matriz de papéis) mesclada com commit `050306a3ef1f9b295e87b1036b83069a0fc74c96`.
+- Testes de documentação, segurança e Gitleaks concluíram SUCCESS.
