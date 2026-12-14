@@ -144,7 +144,16 @@
     main.querySelectorAll(":scope > [data-sec]").forEach(function (el) { secs[el.getAttribute("data-sec")] = el; });
     var off = String((s && s.sections_off) || "").split(",");
     var ord = String((s && s.sections_order) || "").split(",").filter(function (x) { return secs[x]; });
-    ord.forEach(function (id) { main.appendChild(secs[id]); });
+    // A seção Contato fica fixa: mover seu iframe reinicia a caixa anti-robô do Turnstile.
+    var fixa = secs.contato, i = ord.indexOf('contato');
+    if (fixa) {
+      if (i < 0) i = ord.length;
+      var depois = fixa.nextSibling;
+      ord.slice(0, i).forEach(function (id) { if (id !== 'contato') main.insertBefore(secs[id], fixa); });
+      ord.slice(i + 1).reverse().forEach(function (id) { if (id !== 'contato') main.insertBefore(secs[id], depois); });
+    } else {
+      ord.forEach(function (id) { main.appendChild(secs[id]); });
+    }
     Object.keys(secs).forEach(function (id) {
       secs[id].hidden = (id !== "contato" && off.indexOf(id) >= 0) || (id === "galeria" && !lista.length);
     });
