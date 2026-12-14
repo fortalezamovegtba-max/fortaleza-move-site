@@ -1,0 +1,22 @@
+name: Verificacao CSP do cartao digital
+
+on:
+  push:
+    branches:
+      - security/csp-card-page
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-csp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Executar testes da politica CSP
+        run: node --test tests/security/cartao-csp.test.mjs
+      - name: Verificar espacos e conflitos
+        run: git diff --check
