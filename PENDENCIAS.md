@@ -18,8 +18,10 @@
 - O formulário não faz INSERT direto do navegador em `site_leads`.
 - RLS ativo nas tabelas do site. A leitura pública de fotos e itens exige `live = true`; posts exigem `publicado = true`.
 - A migração de privilégio mínimo removeu privilégios amplos de `anon` e `authenticated` nas tabelas de conteúdo. As permissões de escrita permanecem sob RLS.
-- `site_leads` não concede acesso direto a `anon`; `authenticated` lê e exclui conforme RLS e só atualiza a coluna `lida`. A Edge Function usa `service_role`.
-- O bucket `site-fotos` é público, limitado a 5 MiB e JPEG/PNG/WebP. As policies de Storage limitam escrita/alteração/exclusão a usuário autenticado com papel de editor/dono e pasta `digital/` ou `move/`.
+- A migration compartilhada `20261214150441_admin_roles_least_privilege` foi aplicada: dono/editor podem ler contatos; somente dono exclui contatos, conteúdo e arquivos do Storage.
+- O registro da migration compartilhada foi alinhado ao histórico real do Supabase pela FDS PR #42, merge commit d2a42931c92024cf7d3df7b83b8ab4e291e4a869; não houve nova alteração de banco.
+- `site_leads` não concede acesso direto a `anon`; leitura e atualização da coluna `lida` exigem dono/editor, e exclusão exige dono. A Edge Function usa `service_role`.
+- O bucket `site-fotos` é público, limitado a 5 MiB e JPEG/PNG/WebP. Envio/alteração exigem editor/dono; exclusão exige dono e pasta `digital/` ou `move/`.
 - Conteúdo escondido não é exibido no site público.
 - Banner principal separado da galeria e controlado pelo painel; o banner público só carrega se estiver publicado.
 - PR #20 implementou o botão **Salvar textos**, que grava separadamente `alt` (descrição acessível) e `legenda` (texto visível).
@@ -58,9 +60,9 @@ A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do r
 
 ## Limites desta auditoria
 
-- Nenhuma alteração de banco, tabela, policy, grant, Storage, segredo, DNS ou publicação foi executada.
+- Foi aplicada somente a migration RLS `20261214150441_admin_roles_least_privilege`; nenhum dado, perfil, Storage, segredo, DNS ou configuração de autenticação foi alterado.
 - O teste manual do formulário foi informado pelo responsável; a auditoria confirmou que a Edge Function está ACTIVE, mas não repetiu um envio real para evitar criar registros adicionais.
-- Não foram executados testes de login/MFA, restauração do Storage ou auditoria externa dos cabeçalhos HTTP.
+- Não foram executados testes reais com contas editor/leitor (não existem perfis desses níveis em produção), login/MFA com TOTP real, restauração do Storage ou auditoria externa dos cabeçalhos HTTP.
 
 
 ## Legendas visíveis das fotos — concluído
@@ -76,6 +78,7 @@ A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do r
 Esta seção prevalece sobre notas históricas anteriores quando houver divergência.
 
 ### Atualizações confirmadas
+- Matriz de permissões dono/editor/leitor aplicada no painel e no Supabase compartilhado. Move PR #32 mesclada; FDS PR #41 mesclada. Migration `20261214150441_admin_roles_least_privilege` aplicada e verificada no banco.
 - Registro final da documentação do acesso administrativo: PR #30 mesclada; commit `5deccef3382d2824843d70ffbe1b2e6c7dc5095f`. Testes da documentação aprovados.
 - Auditoria de acesso administrativo: PR #29 mesclada; falhas/níveis MFA inválidos agora bloqueiam a entrada no painel. Testes automatizados passaram. Detalhes e pendências em `docs/estado-acesso-administrativo.md`.
 - PR #24: correção do reposicionamento da seção Contato/iframe Turnstile mesclada. Teste específico e verificações gerais de segurança passaram.
@@ -84,6 +87,7 @@ Esta seção prevalece sobre notas históricas anteriores quando houver divergê
 - O responsável informou teste do formulário Move com segredo Turnstile configurado; a auditoria não repetiu o envio para evitar criar registros adicionais.
 
 ### Pendências reais
+1. Testar operações reais com contas editor/leitor quando existirem esses perfis; por enquanto, a produção tem somente os donos.
 1. Acesso administrativo: a correção de falha fechada na consulta MFA foi mesclada (ver `docs/estado-acesso-administrativo.md`). Permanecem pendentes o teste real de login/TOTP, a decisão sobre MFA obrigatório para proprietários, um método de recuperação/segundo fator de reserva e a conferência das configurações hospedadas de sessão e limites do Auth.
 2. **Backup das imagens — decisão registrada:** não implementar backup dos bytes do Storage; o responsável mantém cópias locais das imagens originais. A decisão está documentada e não é uma pendência.
 3. Planejar migração da chave pública Supabase legada para publishable, coordenada com FDS e demais clientes do projeto compartilhado.
