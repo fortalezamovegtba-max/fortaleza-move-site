@@ -5,7 +5,7 @@ on:
       - "painel/abas-gestao.js"
       - ".github/workflows/admin-perfis.yml"
   push:
-    branches: [main]
+    branches: [main, security/admin-perfis-control]
     paths:
       - "painel/abas-gestao.js"
       - ".github/workflows/admin-perfis.yml"
