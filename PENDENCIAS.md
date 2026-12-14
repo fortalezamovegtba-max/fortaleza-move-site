@@ -76,13 +76,14 @@ A proteção contra senhas vazadas do Supabase Auth foi adiada por decisão do r
 Esta seção prevalece sobre notas históricas anteriores quando houver divergência.
 
 ### Atualizações confirmadas
+- Auditoria de acesso administrativo: PR #29 mesclada; falhas/níveis MFA inválidos agora bloqueiam a entrada no painel. Testes automatizados passaram. Detalhes e pendências em `docs/estado-acesso-administrativo.md`.
 - PR #24: correção do reposicionamento da seção Contato/iframe Turnstile mesclada. Teste específico e verificações gerais de segurança passaram.
 - PR #25: documentação de cabeçalhos e Turnstile atualizada e mesclada.
 - PR #15: Turnstile do formulário Move; PR #16: integração de conteúdo, banner e proteção; PR #18: privilégio mínimo; PR #20: botão Salvar textos; PR #21: carregamento antecipado do Turnstile. Todas mescladas.
 - O responsável informou teste do formulário Move com segredo Turnstile configurado; a auditoria não repetiu o envio para evitar criar registros adicionais.
 
 ### Pendências reais
-1. Teste funcional de login/MFA no painel: conta sem fator, conta com TOTP, recuperação e troca de aparelho. Definir política e recuperação antes de exigir MFA.
+1. Acesso administrativo: a correção de falha fechada na consulta MFA foi mesclada (ver `docs/estado-acesso-administrativo.md`). Permanecem pendentes o teste real de login/TOTP, a decisão sobre MFA obrigatório para proprietários, um método de recuperação/segundo fator de reserva e a conferência das configurações hospedadas de sessão e limites do Auth.
 2. **Backup das imagens — decisão registrada:** não implementar backup dos bytes do Storage; o responsável mantém cópias locais das imagens originais. A decisão está documentada e não é uma pendência.
 3. Planejar migração da chave pública Supabase legada para publishable, coordenada com FDS e demais clientes do projeto compartilhado.
 4. **Turnstile — validação manual concluída:** o responsável enviou três formulários em cada site. Os seis registros foram confirmados no banco em 14/12/2026. Não repetir testes em produção sem necessidade.
