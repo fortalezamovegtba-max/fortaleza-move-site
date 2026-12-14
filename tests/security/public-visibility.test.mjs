@@ -10,7 +10,8 @@ test('site público consulta somente itens marcados como visíveis', () => {
 });
 
 test('site público consulta somente fotos marcadas como visíveis', () => {
-  assert.match(source, /from\("site_fotos"\)[\s\S]*?eq\("live", true\)/);
+  assert.match(source, /from\("site_fotos"\)\.select\("[^"]*legenda[^"]*"\)[\s\S]*?eq\("live", true\)/);
+  assert.match(source, /createElement\("figcaption"\)/);
   assert.match(source, /filter\(function \(f\) \{ return f\.live === true; \}\)/);
 });
 
