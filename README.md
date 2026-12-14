@@ -44,7 +44,6 @@ O responsável informou que cadastrou o segredo Turnstile e enviou um formulári
 
 ## Itens ainda pendentes
 
-- Habilitar proteção contra senhas vazadas no Supabase Auth, após autorização e teste.
 - Definir se MFA deve ser obrigatório para dono e administradores.
 - Implementar legenda visível de foto caso esse seja o texto desejado junto da imagem.
 - Conferir cabeçalhos HTTP reais do domínio.
