@@ -19,6 +19,7 @@
 - RLS ativo nas tabelas do site. A leitura pública de fotos e itens exige `live = true`; posts exigem `publicado = true`.
 - A migração de privilégio mínimo removeu privilégios amplos de `anon` e `authenticated` nas tabelas de conteúdo. As permissões de escrita permanecem sob RLS.
 - A migration compartilhada `20261214150441_admin_roles_least_privilege` foi aplicada: dono/editor podem ler contatos; somente dono exclui contatos, conteúdo e arquivos do Storage.
+- O registro da migration compartilhada foi alinhado ao histórico real do Supabase pela FDS PR #42, merge commit d2a42931c92024cf7d3df7b83b8ab4e291e4a869; não houve nova alteração de banco.
 - `site_leads` não concede acesso direto a `anon`; leitura e atualização da coluna `lida` exigem dono/editor, e exclusão exige dono. A Edge Function usa `service_role`.
 - O bucket `site-fotos` é público, limitado a 5 MiB e JPEG/PNG/WebP. Envio/alteração exigem editor/dono; exclusão exige dono e pasta `digital/` ou `move/`.
 - Conteúdo escondido não é exibido no site público.
