@@ -294,3 +294,14 @@ footer.rodape [data-email]{overflow-wrap:anywhere}
 .foto-legenda, .banner-legenda { color: var(--muted); font-size: .88rem; line-height: 1.45; text-align: center; padding: 8px 10px; overflow-wrap: anywhere; }
 .banner-site .wrap { flex-direction: column; }
 .banner-legenda { max-width: 1080px; width: 100%; margin: 0 auto; }
+
+/* utilidades que substituem atributos style= (CSP sem unsafe-inline, ZAP 24/12/2026) */
+[hidden]{display:none!important}
+.centro{text-align:center}
+.btns-centro{justify-content:center}
+.secao-branca{background:#fff}
+.secao-branca-alta{background:#fff;min-height:40vh}
+.sem-topo{padding-top:0}
+.centro-mt24{text-align:center;margin-top:24px}
+.centro-mt26{text-align:center;margin-top:26px}
+.vazio-largo{grid-column:1/-1}

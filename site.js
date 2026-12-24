@@ -249,7 +249,7 @@
     }
 
     var tentar = function (txt) {
-      return '<div class="vazio aviso-copia" style="grid-column:1/-1">' + txt +
+      return '<div class="vazio aviso-copia vazio-largo">' + txt +
         ' <button class="btn btn-sm btn-navy" type="button" id="tentar-de-novo">Tentar de novo</button></div>';
     };
     if (falhou && !daCopia) {
@@ -259,7 +259,7 @@
       return;
     }
     if (!postsCache.length) {
-      box.innerHTML = '<div class="vazio" style="grid-column:1/-1">Em breve, novidades da Fortaleza Move por aqui.</div>';
+      box.innerHTML = '<div class="vazio vazio-largo">Em breve, novidades da Fortaleza Move por aqui.</div>';
       return;
     }
     box.innerHTML = postsCache.map(function (p, i) {

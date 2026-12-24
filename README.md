@@ -46,3 +46,44 @@ O responsável informou que cadastrou o segredo Turnstile e enviou um formulári
 ## Anotações internas
 
 Pendências, auditorias e histórico ficam num repositório privado. Não publicar essas anotações aqui.
+
+## Cabeçalhos HTTP (ZAP 24/12/2026)
+
+Pontos 8–13 do relatório Auto XDR de 24/12/2026 (scan de 17/12/2026 em
+`www.move.fortalezadigitalsecurity.com.br`):
+
+- **CSP (pontos 8 e 9) — corrigido no repositório.** As páginas públicas,
+  o cartão e o painel têm meta CSP completa (`font-src`, `manifest-src`,
+  `worker-src`, `media-src` incluídos) e **sem** `'unsafe-inline'`: os
+  atributos `style=` viraram classes em `style.css` e o bloco `<style>`
+  do cartão é liberado por hash sha256. Turnstile
+  (`challenges.cloudflare.com`) e Supabase continuam permitidos na página
+  principal. Teste: `tests/security/cabecalhos-csp.test.mjs`. Se o bloco
+  de estilo do cartão mudar, o hash precisa ser recalculado (o teste
+  aponta). `frame-ancestors` não funciona em meta CSP; depende de
+  cabeçalho HTTP (abaixo).
+- **CORS `*` (ponto 10) — risco baixo, documentado.** É o cabeçalho padrão
+  do host estático (GitHub Pages, ver `CNAME`/`.nojekyll`) sobre arquivos
+  públicos, sem `Access-Control-Allow-Credentials`: nenhum dado com
+  login é exposto por ele. A função de contato
+  (`supabase/functions/contato-publico-move`) não usa `*`: ela ecoa só
+  origens da lista fechada. Remover o `*` só via Cloudflare (abaixo).
+- **Permissions-Policy, HSTS e nosniff (pontos 11–13) — parte do
+  servidor/Cloudflare.** O GitHub Pages não permite definir cabeçalhos.
+  Com o domínio atrás do Cloudflare, criar uma regra de transformação de
+  cabeçalho de resposta (Response Header Transform Rule) para
+  `move.fortalezadigitalsecurity.com.br` e `www.move...` definindo:
+  `Strict-Transport-Security: max-age=31536000; includeSubDomains`
+  (sem preload até conferir todos os subdomínios em HTTPS),
+  `X-Content-Type-Options: nosniff`,
+  `Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()`,
+  `Cross-Origin-Opener-Policy: same-origin`,
+  `Cross-Origin-Resource-Policy: same-origin`,
+  `Content-Security-Policy: frame-ancestors 'self'` (a prévia do painel é
+  da mesma origem) e, opcionalmente, remover
+  `Access-Control-Allow-Origin`. Não definir COEP sem testar: o
+  Turnstile é iframe de outro domínio. Conferir com `curl -sI` nas duas
+  URLs e abrir o site/formulário antes de considerar pronto; a volta é
+  desativar a regra (HSTS já recebido fica no navegador até vencer).
+  Alternativa sem Cloudflare: migrar o site para o VPS/nginx, onde os
+  cabeçalhos são do servidor.
