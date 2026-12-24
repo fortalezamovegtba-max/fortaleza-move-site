@@ -9,7 +9,7 @@ test('cartao publica uma CSP restritiva', () => {
   assert.ok(match, 'meta CSP deve existir');
   const policy = match[1];
   for (const directive of [
-    "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'",
+    "default-src 'self'", "script-src 'self'", "style-src 'self' 'sha256-",
     "img-src 'self' data:", "font-src 'self'", "connect-src 'self'",
     "object-src 'none'", "frame-src 'none'", "base-uri 'self'", "form-action 'self'"
   ]) assert.ok(policy.includes(directive), 'diretiva ausente: ' + directive);
